@@ -4976,7 +4976,7 @@ const MAPIMG68='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   window.showRec68=()=>{$('title').classList.add('hide');buildRec();recOv.classList.remove('hide');recOv.scrollTop=0};
   // ---- 冒険マップ ----
   const advOv=mkOv('adv68','');advOv.id='adv68';let advD=0;
-  const POS=[[18,6],[50,6],[82,6],[82,21],[50,21],[18,21],[18,35],[50,35],[82,35],[82,50],[50,50],[18,50],[18,65],[50,65],[82,65],[82,80],[50,80],[18,80],[18,94],[50,94],[82,94]];
+  const POS=[[18,6],[50,6],[82,6],[82,16],[50,16],[18,16],[18,26],[50,26],[82,26],[82,35],[50,35],[18,35],[18,45],[50,45],[82,45],[82,55],[50,55],[18,55],[18,65],[50,65],[82,65],[82,75],[50,75],[18,75],[18,84],[50,84],[82,84],[82,94],[50,94],[18,94]];
   function buildAdv(){
     const o=advOv;o.innerHTML='';o.appendChild(E_('div','font-size:22px;font-weight:900;margin:4px 0','🗺 冒険マップ'));
     const tabs=E_('div','display:flex;gap:6px;margin:6px 0');DIFF.forEach((df,d)=>{const open=diffOpen(d);const b=E_('button','padding:6px 14px;border-radius:14px;border:2px solid '+df.col+';background:'+(d===advD?df.col+'55':'rgba(255,255,255,.06)')+';color:#fff;font-weight:800;opacity:'+(open?1:.4),(open?'':'🔒 ')+df.n);b.onclick=()=>{if(!open)return;advD=d;buildAdv()};tabs.appendChild(b)});o.appendChild(tabs);
@@ -9132,6 +9132,22 @@ initSkills=function(){const first=!BASE;_is198();if(first){try{initSkills198()}c
 
 /* ===== v199: ホームを見やすく／お知らせ（なにが追加されたか）／出撃じゅんびで装備のつけ外しがわかる ===== */
 const NEWS199=[
+ ['2026-11-29','🔧 似た技の整理：技えらびで似た技を代表だけに（チェックでぜんぶ表示）／ほとんどの技に「＋ひるませ」「＋かるやか」などのひとこと効果をつけて個性を出した'],
+ ['2026-11-29','👹 ボスの攻撃がはやすぎ・多すぎたのを調整：ホームの「ボスのはげしさ」で ゆったり／ふつう／激しい（初期は ゆったり）'],
+ ['2026-11-29','👹 中ボス登場：ウェーブ3以降、ときどき「★中ボス」が敵の中にあらわれる（ボスの技をつかう・倒すとコインと回復）／ボスごとの専用ギミック'],
+ ['2026-11-29','👹 ボスとエリートに専用の技：突進／かべだんまく／すいこみ／ぼうぎょたいせい／ぶんしんばくだん／ロックオン／れんさじしん。HP25%以下で「最後の力」'],
+ ['2026-11-29','🎭 おまけ劇場：マップ→ストーリー一覧から、戦いなしの短い話4本（選択肢つき）'],
+ ['2026-11-29','📖 ストーリー第二部：ステージ28〜30（月のかけ橋／ほしぞらの市場／月のむこうの王さま）。選択肢つき'],
+ ['2026-11-29','⚔ 技を8こ追加（さんだんぎり／マグマだまり／ふぶき／らいげきほう／かげわたり／みんなのうた ほか）'],
+ ['2026-11-28','✨ ウェーブ後の「強化えらび」に8こ追加（ふっとばし／スタンづき／とどめ／ふいうち／ぜっきょう／げきはの活力／必殺ためやすい／金運）'],
+ ['2026-11-28','⚔ 技を8こ追加（いわおとし／いやしのはどう／ばくえんけん／さいごのひかり ほか）'],
+ ['2026-11-28','⚔ 技を10こ追加（ずつき／あらしをよぶ／きゅうえんのひかり／かがみのたて ほか）'],
+ ['2026-11-28','🌙 番外編のつづき：ステージ25〜27（ヤミヅキのおとしもの／月うさぎのおまつり／オニ王のリベンジ）'],
+ ['2026-11-28','🏃 動きのリアルさ：足音のほこり／殴りで前へ一歩／受けた時ののけぞり／殴られた敵のよろけ'],
+ ['2026-11-28','📖 ストーリー演出（タイトルカード・ゆれ・フラッシュ）／番外編ステージ20〜24：選択肢で話と戦いが変わる'],
+ ['2026-11-28','⚔ 技を8こ追加（ちからのさけび／みんなでいくぞ／ひかりのかべ／いかずちのやり ほか）／称号3つ'],
+ ['2026-11-28','⚔ 技をさらに10こ追加（ふみつけジャンプ／でんげきれんさ／みかづきぎり ほか）／外伝の称号4つ'],
+ ['2026-11-28','⚔ 技を10こ追加（いのちのはな／だいちのうねり／にじゅうらい／かまいたち ほか）'],
  ['2026-11-27','📖 マップに「ストーリー一覧」ボタン（ひらいたステージの会話をいつでも読める）／技えらびのグループ整理と「おすすめ」'],
  ['2026-11-27','🏅 ネタ称号を5つ追加（王を超えし者／全国制覇のバスター／ようじんぶかい人 ほか）／ビッグボス選択に絵'],
  ['2026-11-26','🎴 ボス登場カットイン（毒のオオオニ・オニ王ガロウズの絵つき）／げっこうのおまもりの絵／お知らせに絵'],
@@ -13404,8 +13420,854 @@ window.requestAnimationFrame(loop);
     try{localStorage.setItem('oni_f256_map','1')}catch(_){}}
   {const st=document.createElement('style');st.textContent='#story{z-index:300!important}';document.head.appendChild(st)}
   function patch(){const o=document.getElementById('adv68');if(!o||o.classList.contains('hide')||document.getElementById('slb257'))return;
-    const b=document.createElement('button');b.id='slb257';b.className='mid';b.textContent='📖 ストーリー一覧';b.style.cssText='position:absolute;right:8px;top:8px;z-index:5;font-size:12px;padding:5px 10px;border-radius:10px;background:#3b3566;color:#fff;border:1px solid #5b5390';b.onclick=list;(o.firstElementChild||o).appendChild(b);o.style.position=o.style.position||'fixed'}
+    const b=document.createElement('button');b.id='slb257';b.className='mid';b.textContent='📖 ストーリー一覧';b.style.cssText='position:absolute;right:10px;top:46px;z-index:5;font-size:11px;padding:5px 10px;border-radius:10px;background:#3b3566;color:#fff;border:1px solid #5b5390';b.onclick=list;b.style.position='static';b.style.display='block';b.style.margin='0 auto 6px';b.style.right='auto';b.style.top='auto';const mp=o.querySelector('#advMap');if(mp)o.insertBefore(b,mp);else (o.firstElementChild||o).appendChild(b);o.style.position=o.style.position||'fixed'}
   new MutationObserver(()=>setTimeout(patch,40)).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* v258: 技を10個追加 */
+(function(){
+  function init258(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const slow=(e,t)=>{try{e.slow=Math.max(e.slow||0,t)}catch(_){}};
+    sk('lifebloom',{n:'いのちのはな',cd:18,tag:'かいふく',icon:'heal',bc:'#8fe58f',unl:3,desc:'足元に花がさき、3回みんなを少しずつ回復',ai:(p,c)=>G.P.some(q=>!q.down&&q.hp<q.d.hp*.6),
+      fn:p=>{cast(p,'pray',.9);for(let k=0;k<3;k++)timed(.2+k*.6,()=>{if(p.down)return;ring(p.x,p.y,260,'#8fe58f',.5,4);snd('heal');for(const q of G.P)if(!q.down&&Math.hypot(q.x-p.x,q.y-p.y)<260)healP(q,q.d.hp*.08)})}});
+    sk('shockwave258',{n:'だいちのうねり',cd:11,tag:'じしん',icon:'nova',bc:'#d8b070',unl:2,desc:'地面をたたき、3つの波で敵をおしのける',ai:(p,c)=>c(320)>=2,
+      fn:p=>{cast(p,'sweep',1);for(let k=0;k<3;k++)timed(.15+k*.2,()=>{if(p.down)return;const r=110+k*80;ring(p.x,p.y,r,'#d8b070',.35,5);shk(.25);snd('boom');for(const e of enm(p.x,p.y,r))hitE(e,p.d.atk*.9,p,260,.15)})}});
+    sk('freezestep',{n:'こおりのあしあと',cd:13,tag:'こおり',icon:'frost',bc:'#a8e4ff',unl:3,desc:'まわりの敵をこおらせておそくする',ai:(p,c)=>c(280)>=3,
+      fn:p=>{cast(p,'pray',.8);ring(p.x,p.y,300,'#a8e4ff',.5,6);snd('hit');for(const e of enm(p.x,p.y,300)){M('hit_ice',e.x,e.y-10,130,.3);hitE(e,p.d.atk*.8,p,30,.4);slow(e,3.5)}}});
+    sk('thunderpair',{n:'にじゅうらい',cd:9,tag:'かみなり',icon:'bolt',bc:'#ffe86a',unl:2,desc:'同じ敵に雷を2回おとす',ai:(p,c)=>c(520)>=1,
+      fn:p=>{cast(p,'cast2',.7);const t=enm(p.x,p.y,520).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(!t)return;for(let k=0;k<2;k++)timed(.15+k*.25,()=>{if(t.dead)return;M('hit_thunder',t.x,t.y-15,180,.3);ring(t.x,t.y,80,'#ffe86a',.25,5);shk(.2);snd('boom');hitE(t,p.d.atk*1.6,p,100,.25)})}});
+    sk('crossblade258',{n:'じゅうじぎり',cd:8,tag:'きる',icon:'blades',bc:'#e0f0ff',unl:1,desc:'十字にきりさく。前の敵に2発',ai:(p,c)=>c(200)>=1,
+      fn:p=>{cast(p,'sweep',.8);for(let k=0;k<2;k++)timed(.1+k*.15,()=>{if(p.down)return;for(const e of enm(p.x,p.y,170)){M('slash_wind',e.x,e.y-15,150,.2);hitE(e,p.d.atk*1.1,p,120,.1)}snd('hit')})}});
+    sk('darkpull258',{n:'やみのうず',cd:15,tag:'ひきよせ',icon:'dark',bc:'#8a5ad8',unl:3,desc:'やみの渦で敵を中心にひきよせてきざむ',ai:(p,c)=>c(420)>=3,
+      fn:p=>{cast(p,'cast2',.9);const x=p.x,y=p.y;for(let k=0;k<4;k++)timed(.1+k*.3,()=>{ring(x,y,260-k*40,'#8a5ad8',.35,4);snd('hit');for(const e of enm(x,y,420)){const a=Math.atan2(y-e.y,x-e.x);e.x+=Math.cos(a)*40;e.y+=Math.sin(a)*40;hitE(e,p.d.atk*.55,p,0,0)}})}});
+    sk('sunbeam258',{n:'たいようのひかり',cd:14,tag:'ひかり',icon:'light',bc:'#fff2a0',unl:4,desc:'光であたりを照らし、敵にダメージ＋味方を回復',ai:(p,c)=>c(360)>=2,
+      fn:p=>{cast(p,'pray',1);timed(.4,()=>{if(p.down)return;ring(p.x,p.y,360,'#fff2a0',.5,6);flash&&flash('#fff7c0',.25);snd('boom');for(const e of enm(p.x,p.y,360))hitE(e,p.d.atk*1.8,p,150,.2);for(const q of G.P)if(!q.down)healP(q,q.d.hp*.06)})}});
+    sk('guardbash258',{n:'シールドバッシュ',cd:10,tag:'とめる',icon:'guard',bc:'#9ab8ff',unl:2,desc:'たてでおしのけ、敵をスタンさせる',ai:(p,c)=>c(150)>=1,
+      fn:p=>{cast(p,'sweep',.7);ring(p.x,p.y,160,'#9ab8ff',.3,6);shk(.25);snd('hit');for(const e of enm(p.x,p.y,160))hitE(e,p.d.atk*1.0,p,300,1.0)}});
+    sk('firerain258',{n:'ひのこのあめ',cd:13,tag:'ほのお',icon:'fire',bc:'#ff7a3a',unl:3,desc:'火の粉を12こ、ランダムにふらせる',ai:(p,c)=>c(520)>=2,
+      fn:p=>{cast(p,'cast2',.8);for(let k=0;k<12;k++)timed(.1+k*.12,()=>{const l=enm(p.x,p.y,520);const e=l[(Math.random()*l.length)|0];if(!e)return;M('hit_fire',e.x,e.y-10,120,.25);snd('hit');hitE(e,p.d.atk*.7,p,60,0)})}});
+    sk('windcut258',{n:'かまいたち',cd:9,tag:'かぜ',icon:'tornado',bc:'#b8f0d0',unl:2,desc:'風の刃を3方向へとばす',ai:(p,c)=>c(400)>=1,
+      fn:p=>{cast(p,'cast2',.7);const a0=Math.atan2(p.fy||0,p.fx||1);snd('hit');for(let i=-1;i<=1;i++){const a=a0+i*.5;for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<480&&pe<e.r+40){M('slash_wind',e.x,e.y-10,140,.2);hitE(e,p.d.atk*1.2,p,140,.1)}}}}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init258()}catch(e){}};
+})();
+
+
+/* v259: 外伝ステージむけ称号4つ */
+(function(){
+  const c=(d,s)=>{try{return !!cleared(d,s)}catch(_){return false}};
+  const all=d=>{try{for(let s=0;s<STAGES.length;s++)if(!cleared(d,s))return false;return true}catch(_){return false}};
+  TITLES68.push(
+   {id:'f71',n:'どくぬまの住人',d:'外伝 毒の大沼を（並で）クリア',ok:()=>c(0,15)},
+   {id:'f72',n:'風より速い男',d:'外伝 疾風の回廊を（並で）クリア',ok:()=>c(0,16)},
+   {id:'f73',n:'月のお気に入り',d:'外伝 月光の聖殿を（並で）クリア',ok:()=>c(0,17)},
+   {id:'f74',n:'だれも止められない',d:'全19ステージを（極で）クリア',ok:()=>all(2)}
+  );
+})();
+
+
+/* v260: 技を10個追加 */
+(function(){
+  function init260(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const slow=(e,t)=>{try{e.slow=Math.max(e.slow||0,t)}catch(_){}};
+    const near=(p,r)=>enm(p.x,p.y,r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+    sk('jumpstomp260',{n:'ふみつけジャンプ',cd:9,tag:'じしん',icon:'nova',bc:'#e0b070',unl:1,desc:'とびあがって、着地でまわりをふみつぶす',ai:(p,c)=>c(200)>=1,
+      fn:p=>{cast(p,'sweep',1);timed(.35,()=>{if(p.down)return;ring(p.x,p.y,190,'#e0b070',.35,6);shk(.35);snd('boom');for(const e of enm(p.x,p.y,190))hitE(e,p.d.atk*1.5,p,220,.4)})}});
+    sk('triplefire260',{n:'みつがさねの火',cd:8,tag:'ほのお',icon:'fire',bc:'#ff8a4a',unl:1,desc:'いちばん近い敵に火を3連発',ai:(p,c)=>c(480)>=1,
+      fn:p=>{cast(p,'cast2',.7);const t=near(p,480)[0];if(!t)return;for(let k=0;k<3;k++)timed(.1+k*.18,()=>{if(t.dead)return;M('hit_fire',t.x,t.y-12,140+k*30,.25);snd('hit');hitE(t,p.d.atk*.8,p,60,0)})}});
+    sk('iceneedle260',{n:'こおりのはり',cd:10,tag:'こおり',icon:'frost',bc:'#b0e8ff',unl:2,desc:'近い敵3体に氷のはり。おそくなる',ai:(p,c)=>c(480)>=2,
+      fn:p=>{cast(p,'cast2',.7);near(p,480).slice(0,3).forEach((e,k)=>timed(.1+k*.15,()=>{if(e.dead)return;M('hit_ice',e.x,e.y-10,130,.25);snd('hit');hitE(e,p.d.atk*1.1,p,40,.1);slow(e,3)}))}});
+    sk('voltchain260',{n:'でんげきれんさ',cd:12,tag:'かみなり',icon:'bolt',bc:'#ffee7a',unl:3,desc:'雷が敵から敵へ5回とびうつる',ai:(p,c)=>c(480)>=2,
+      fn:p=>{cast(p,'cast2',.8);let t=near(p,480)[0];const hit=new Set();for(let k=0;k<5&&t;k++){const c=t;timed(.1+k*.15,()=>{if(c.dead)return;M('hit_thunder',c.x,c.y-12,150,.25);ring(c.x,c.y,60,'#ffee7a',.2,4);snd('hit');hitE(c,p.d.atk*1.0,p,70,.1)});hit.add(c);t=G.E.filter(e=>!e.dead&&!hit.has(e)&&Math.hypot(e.x-c.x,e.y-c.y)<260).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0]}}});
+    sk('mendring260',{n:'いやしのわ',cd:20,tag:'かいふく',icon:'heal',bc:'#a0f0b0',unl:2,desc:'いちばんHPが少ない仲間をおおきく回復',ai:(p,c)=>G.P.some(q=>!q.down&&q.hp<q.d.hp*.5),
+      fn:p=>{cast(p,'pray',.9);const l=G.P.filter(q=>!q.down).sort((a,b)=>a.hp/a.d.hp-b.hp/b.d.hp);const q=l[0];if(!q)return;ring(q.x,q.y,140,'#a0f0b0',.5,5);snd('heal');healP(q,q.d.hp*.35)}});
+    sk('smokeguard260',{n:'けむりだま',cd:14,tag:'とめる',icon:'dark',bc:'#bbb',unl:2,desc:'けむりで敵をおそくして、ふらつかせる',ai:(p,c)=>c(260)>=3,
+      fn:p=>{cast(p,'throw2',.7);ring(p.x,p.y,260,'#bbbbbb',.5,6);snd('hit');for(const e of enm(p.x,p.y,260)){slow(e,4);e.stun=Math.max(e.stun||0,.6)}}});
+    sk('spearthrust260',{n:'つらぬきのやり',cd:9,tag:'つらぬく',icon:'blades',bc:'#d0e0ff',unl:2,desc:'前方一直線の敵をまとめてつらぬく',ai:(p,c)=>c(400)>=1,
+      fn:p=>{cast(p,'sweep',.8);const a=Math.atan2(p.fy||0,p.fx||1);timed(.15,()=>{if(p.down)return;snd('hit');for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<420&&pe<e.r+30){M('slash_wind',e.x,e.y-12,130,.2);hitE(e,p.d.atk*1.7,p,180,.15)}}})}});
+    sk('moonslash260',{n:'みかづきぎり',cd:11,tag:'ひかり',icon:'light',bc:'#fff0b0',unl:3,desc:'月のかたちの斬撃でまわりをなぎはらう',ai:(p,c)=>c(240)>=2,
+      fn:p=>{cast(p,'sweep',1);timed(.2,()=>{if(p.down)return;ring(p.x,p.y,240,'#fff0b0',.35,6);shk(.25);snd('boom');for(const e of enm(p.x,p.y,240)){M('slash_wind',e.x,e.y-12,150,.2);hitE(e,p.d.atk*1.4,p,200,.2)}})}});
+    sk('ragecry260',{n:'いかりのさけび',cd:15,tag:'とめる',icon:'nova',bc:'#ff6a6a',unl:3,desc:'大声でまわりの敵をひるませる',ai:(p,c)=>c(280)>=3,
+      fn:p=>{cast(p,'pray',.8);ring(p.x,p.y,300,'#ff6a6a',.5,6);shk(.3);snd('boom');for(const e of enm(p.x,p.y,300))hitE(e,p.d.atk*.7,p,160,.9)}});
+    sk('shadowrain260',{n:'かげのあめ',cd:13,tag:'やみ',icon:'dark',bc:'#9a6ad8',unl:3,desc:'かげの矢を10本ふらせる',ai:(p,c)=>c(520)>=2,
+      fn:p=>{cast(p,'cast2',.8);for(let k=0;k<10;k++)timed(.1+k*.1,()=>{const l=enm(p.x,p.y,520);const e=l[(Math.random()*l.length)|0];if(!e)return;ring(e.x,e.y,50,'#9a6ad8',.2,3);snd('hit');hitE(e,p.d.atk*.75,p,50,0)})}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init260()}catch(e){}};
+})();
+
+
+/* v261: 技さがし・ストーリー関連の称号3つ */
+(function(){
+  const F=k=>{try{return localStorage.getItem(k)==='1'}catch(_){return false}};
+  const setF=k=>{try{localStorage.setItem(k,'1')}catch(_){}};
+  document.addEventListener('input',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&/技をさがす/.test(t.placeholder||'')&&t.value.length>=1)setF('oni_f261_srch')},true);
+  document.addEventListener('click',e=>{const t=e.target;if(t&&t.id==='slb257')setF('oni_f261_story')},true);
+  TITLES68.push(
+   {id:'f75',n:'わざ探偵',d:'技えらびで、技をさがす',ok:()=>F('oni_f261_srch')},
+   {id:'f76',n:'読書の秋',d:'マップのストーリー一覧をひらく',ok:()=>F('oni_f261_story')},
+   {id:'f77',n:'技コレクター',d:'技を349こ見つける（しらべたいなら全部ためそう）',ok:()=>{try{return Object.keys(SKILLS).length>=349&&F('oni_f261_srch')}catch(_){return false}}}
+  );
+})();
+
+
+/* v262: 技を8個追加（つよくなる系・まもり系） */
+(function(){
+  function init262(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const buff=(q,m,t)=>{if(q.down||!q.d)return;q.d.atk*=m;timed(t,()=>{q.d.atk/=m})};
+    sk('powerup262',{n:'ちからのさけび',cd:22,tag:'つよくなる',icon:'nova',bc:'#ff9a6a',unl:3,desc:'8秒間、自分のこうげきがつよくなる',ai:(p,c)=>c(400)>=1,
+      fn:p=>{cast(p,'pray',.8);ring(p.x,p.y,120,'#ff9a6a',.5,5);snd('heal');if(!p.pu262){p.pu262=1;buff(p,1.35,8);timed(8,()=>{p.pu262=0})}}});
+    sk('teamup262',{n:'みんなでいくぞ',cd:28,tag:'つよくなる',icon:'nova',bc:'#ffd27a',unl:4,desc:'まわりの仲間みんなのこうげきが6秒つよくなる',ai:(p,c)=>c(400)>=1,
+      fn:p=>{cast(p,'pray',.9);ring(p.x,p.y,300,'#ffd27a',.6,6);snd('heal');for(const q of G.P)if(!q.down&&!q.tu262&&Math.hypot(q.x-p.x,q.y-p.y)<300){q.tu262=1;buff(q,1.25,6);timed(6,()=>{q.tu262=0})}}});
+    sk('barrier262',{n:'ひかりのかべ',cd:20,tag:'まもり',icon:'guard',bc:'#a0d0ff',unl:3,desc:'まわりの仲間を1.2秒むてきにして、すこし回復',ai:(p,c)=>G.E.some(e=>!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<250),
+      fn:p=>{cast(p,'pray',.9);ring(p.x,p.y,280,'#a0d0ff',.6,6);snd('heal');for(const q of G.P)if(!q.down&&Math.hypot(q.x-p.x,q.y-p.y)<280){q.inv=Math.max(q.inv||0,1.2);healP(q,q.d.hp*.04)}}});
+    sk('callwind262',{n:'おいかぜ',cd:18,tag:'まもり',icon:'tornado',bc:'#b8f0d0',unl:2,desc:'風でちょっと回復し、敵をおしかえす',ai:(p,c)=>c(240)>=2,
+      fn:p=>{cast(p,'pray',.8);ring(p.x,p.y,240,'#b8f0d0',.45,5);snd('hit');healP(p,p.d.hp*.1);for(const e of enm(p.x,p.y,240))hitE(e,p.d.atk*.5,p,300,.1)}});
+    sk('lastfire262',{n:'いのちのほのお',cd:25,tag:'ほのお',icon:'fire',bc:'#ff6a3a',unl:4,desc:'HPがへっているほど、強い炎でまわりをやく',ai:(p,c)=>c(300)>=2&&p.hp<p.d.hp*.5,
+      fn:p=>{cast(p,'sweep',1);const r=1+(1-Math.max(0,Math.min(1,p.hp/p.d.hp)));timed(.25,()=>{if(p.down)return;ring(p.x,p.y,300,'#ff6a3a',.45,8);shk(.4);snd('boom');for(const e of enm(p.x,p.y,300)){M('hit_fire',e.x,e.y-10,170,.3);hitE(e,p.d.atk*1.6*r,p,250,.3)}})}});
+    sk('snowfall262',{n:'ゆきふり',cd:16,tag:'こおり',icon:'frost',bc:'#d8f4ff',unl:2,desc:'ゆきを5回ふらせて、敵をじわじわおそく',ai:(p,c)=>c(360)>=3,
+      fn:p=>{cast(p,'pray',.9);for(let k=0;k<5;k++)timed(.15+k*.35,()=>{if(p.down)return;ring(p.x,p.y,360,'#d8f4ff',.4,3);snd('hit');for(const e of enm(p.x,p.y,360)){hitE(e,p.d.atk*.4,p,20,0);e.slow=Math.max(e.slow||0,2)}})}});
+    sk('lightning262',{n:'いかずちのやり',cd:12,tag:'かみなり',icon:'bolt',bc:'#fff27a',unl:3,desc:'前方に雷のやりをなげて、一直線に大ダメージ',ai:(p,c)=>c(500)>=1,
+      fn:p=>{cast(p,'throw2',.8);const a=Math.atan2(p.fy||0,p.fx||1);timed(.2,()=>{if(p.down)return;snd('boom');shk(.25);for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<520&&pe<e.r+36){M('hit_thunder',e.x,e.y-12,170,.3);hitE(e,p.d.atk*2.1,p,260,.3)}}})}});
+    sk('lastdance262',{n:'さいごのまい',cd:24,tag:'きる',icon:'blades',bc:'#ffb0d0',unl:4,desc:'まわりの敵を8回つづけてきりつける',ai:(p,c)=>c(220)>=2,
+      fn:p=>{cast(p,'sweep',1);for(let k=0;k<8;k++)timed(.1+k*.12,()=>{if(p.down)return;snd('hit');for(const e of enm(p.x,p.y,220)){M('slash_wind',e.x,e.y-12,130,.18);hitE(e,p.d.atk*.65,p,60,0)}})}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init262()}catch(e){}};
+})();
+
+
+/* v263: ストーリー演出（タイトルカード・ゆれ・フラッシュ・ゆっくり文字）／選択肢で話と戦いが変わる／追加ステージ20〜24（番外編） */
+(function(){
+  /* ---- 選択のきろく ---- */
+  let CH={};try{CH=JSON.parse(localStorage.getItem('oni_ch263')||'{}')||{}}catch(_){}
+  window.CH263=CH;
+  const saveCH=()=>{try{localStorage.setItem('oni_ch263',JSON.stringify(CH))}catch(_){}};
+  const scale=(st,f)=>st.waves.forEach(w=>{for(const k of ['c','t','z'])if(w[k])w[k]=Math.max(3,Math.round(w[k]*f))});
+  const EFF={
+    p20:[st=>{scale(st,.85);st.m0+=.6;st.waves.splice(2,1)},st=>{scale(st,1.3);st.bn={coin:400}}],
+    p21:[st=>{scale(st,.8);st.bn={coin:300}},st=>{scale(st,1.3);st.bn={coin:800,mat:['g',3]}}],
+    p22:[st=>{scale(st,1.25);st.bn={coin:500}},st=>{st.waves.splice(1,1);scale(st,.9);st.bn={coin:300}}],
+    p23:[st=>{scale(st,.8);st.bn={coin:400}},st=>{scale(st,1.25);st.m0+=.5;st.bn={coin:1000,mat:['g',5]}}],
+    p24:[st=>{st.bn={coin:1500,mat:['g',5]}},st=>{scale(st,1.15);st.bn={coin:2000,mat:['g',8]}}],
+    p25:[st=>{scale(st,.85);st.bn={coin:600}},st=>{scale(st,1.3);st.bn={coin:1400,mat:['g',4]}}],
+    p26:[st=>{scale(st,1.2);st.bn={coin:1000,mat:['g',3]}},st=>{st.waves.splice(1,1);scale(st,.95);st.bn={coin:600}}],
+    p27:[st=>{scale(st,1.0);st.bn={coin:2500,mat:['g',8]}},st=>{scale(st,.85);st.m0+=.8;st.bn={coin:3500,mat:['g',10]}}],
+    p28:[st=>{scale(st,1.2);st.bn={coin:1800,mat:['g',5]}},st=>{st.waves.splice(1,1);scale(st,.9);st.bn={coin:1000}}],
+    p29:[st=>{scale(st,.8);st.bn={coin:1200}},st=>{scale(st,1.3);st.m0+=.4;st.bn={coin:3000,mat:['g',6]}}],
+    p30:[st=>{scale(st,1.1);st.bn={coin:4000,mat:['g',10]}},st=>{scale(st,.9);st.bn={coin:2500,mat:['g',6]}}]
+  };
+  const EIDX={p20:19,p21:20,p22:21,p23:22,p24:23,p25:24,p26:25,p27:26,p28:27,p29:28,p30:29};
+  /* ---- 演出 ---- */
+  const css=document.createElement('style');
+  css.textContent='@keyframes shk263{0%,100%{transform:translate(0)}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}@keyframes fl263{0%{opacity:.9}100%{opacity:0}}@keyframes tt263{0%{opacity:0;letter-spacing:.6em}25%{opacity:1}80%{opacity:1}100%{opacity:0}}#story.sh263 #stBox{animation:shk263 .4s}#fl263{position:absolute;inset:0;pointer-events:none;opacity:0}#ch263,#tt263{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;color:#fff}#ch263{background:rgba(5,3,20,.82)}#ch263 .q{font-size:19px;font-weight:900;margin-bottom:16px;text-align:center}#ch263 button{display:block;width:100%;max-width:340px;margin:7px 0;padding:13px 12px;font-size:15px;font-weight:800;border-radius:14px;border:2px solid #8a7ad0;background:#2a2150;color:#fff}#ch263 button:active{background:#4a3a90}#tt263{background:#000;font-size:22px;font-weight:900;text-align:center;animation:tt263 2s ease both}';
+  document.head.appendChild(css);
+  let tw=0,twFull='';
+  const fxl=document.createElement('div');fxl.id='fl263';
+  function fx(k){const s=$('story');if(!s)return;if(!fxl.parentNode)s.appendChild(fxl);
+    s.classList.remove('sh263');s.style.background='';
+    if(!k)return;
+    if(k==='shake'){void s.offsetWidth;s.classList.add('sh263')}
+    else if(k==='flash'){fxl.style.background='#fff';fxl.style.animation='none';void fxl.offsetWidth;fxl.style.animation='fl263 .5s ease-out'}
+    else if(k==='dark')s.style.background='rgba(0,0,0,.82)';
+    else if(k==='red')s.style.background='rgba(110,0,10,.6)'}
+  const _rs=renderStory;renderStory=function(){_rs.apply(this,arguments);
+    try{const l=dlg.lines[dlg.i];fx(l[2]&&l[2].fx);
+      if(tw){clearInterval(tw);tw=0}
+      if(QMODE==='l')return;
+      twFull=l[1];const el=$('stTxt');el.textContent='';let n=0;
+      tw=setInterval(()=>{n++;el.textContent=twFull.slice(0,n);if(n>=twFull.length){clearInterval(tw);tw=0}},28)}catch(_){}};
+  const _ns=nextStory;nextStory=function(){if(tw){clearInterval(tw);tw=0;try{$('stTxt').textContent=twFull}catch(_){}return}return _ns.apply(this,arguments)};
+  const _es=endStory;endStory=function(){if(tw){clearInterval(tw);tw=0}try{fx(null)}catch(_){}return _es.apply(this,arguments)};
+  /* ---- スクリプト：@title @choice @if ---- */
+  const _ss=showStory;
+  function titleCard(text,next){let o=document.createElement('div');o.id='tt263';o.textContent=text;document.body.appendChild(o);let ok=0;const go=()=>{if(ok)return;ok=1;o.remove();next()};o.onclick=go;setTimeout(go,1900)}
+  function choose(l,next){
+    const o=document.createElement('div');o.id='ch263';const q=document.createElement('div');q.className='q';q.textContent=l[2];o.appendChild(q);
+    l[3].forEach((lab,i)=>{const b=document.createElement('button');b.textContent=lab;b.onclick=()=>{CH[l[1]]=i;saveCH();try{const f=EFF[l[1]];const st=STAGES[EIDX[l[1]]];if(f&&st&&f[i])f[i](st)}catch(_){}o.remove();next()};o.appendChild(b)});
+    document.body.appendChild(o)}
+  showStory=function(lines,done){
+    lines=(lines||[]).slice();let buf=[];
+    const flush=then=>{if(buf.length){const b=buf;buf=[];_ss(b,then)}else then()};
+    const step=()=>{while(lines.length){const l=lines.shift();
+        if(l[0]==='@if'){if(CH[l[1]]===l[2])lines=l[3].concat(lines);continue}
+        if(l[0]==='@title'){flush(()=>titleCard(l[1],step));return}
+        if(l[0]==='@choice'){flush(()=>choose(l,step));return}
+        buf.push(l)}
+      flush(()=>{done&&done()})};
+    step()};
+  /* ---- 追加ステージ ---- */
+  const N=(t,o)=>['ナレーション',t,o];
+  const IF=(id,i,a)=>['@if',id,i,a];
+  function addStages(){
+    if(STAGES.length!==19)return;
+    const mk=(o)=>{o.w0=JSON.stringify(o.waves);o.m00=o.m0;STAGES.push(o)};
+    mk({name:'番外編 まよいの小道',sub:'月に走った、ひびわれを追って',m0:5.8,par:920,bp:100,boss:'まよいオニ',bk:'wind',
+      waves:[{c:18,t:14,z:12},{t:16,z:12},{c:16,t:16,z:12},{c:16,t:16,z:14},{c:12,t:14,z:14,boss:1}],
+      pre:[['@title','番外編　だい1わ　まよいの小道'],
+        N('月はもどった。けれど、空のたかいところに、ひびわれのような黒い線が走っている。'),
+        ['ナギサ','あれ…月が、まだ泣いてるみたい。',{fx:'dark'}],
+        ['ライカ','しらべにいこう。道は、二つにわかれているな。'],
+        ['@choice','p20','どっちの道をいく？',['近道をいく（敵つよめ・みじかい）','遠回りで安全に（敵おおめ・ごほうび）']],
+        IF('p20',0,[['ベニ','近道だ！ はやく着いたほうが勝ちだろ！'],['ユキネ','…ふつうは、遠回りって言うけどね。'],N('せまい道の先で、オニたちが待ちかまえていた。')]),
+        IF('p20',1,[['ユキネ','急がば回れ、だよ。安全な道がいちばん。'],['ベニ','ちぇっ…まあいいか。'],N('ひろい道には、オニがぎっしり。道ばたに、光る落としものも見える。')])],
+      post:[['ナギサ','ついた…！'],IF('p20',0,[['ライカ','近道、正解だったな。']]),IF('p20',1,[['ユキネ','道ばたの宝、ちゃんとひろえたね。']]),['ライカ','先に、ほこらがある。よってみよう。']]});
+    mk({name:'番外編 ふしぎなほこら',sub:'月のかけらが、まつられている',m0:6.0,par:940,bp:100,boss:'ほこら守り',bk:'giant',
+      waves:[{c:18,t:14,z:12},{t:16,z:14},{c:16,t:16,z:14},{c:18,t:16,z:14},{c:12,t:14,z:14,boss:1}],
+      pre:[['@title','番外編　だい2わ　ふしぎなほこら'],
+        N('小道のつきあたりに、古いほこらがあった。ひび割れた月のかけらが、そっとまつられている。'),
+        ['ベニ','なんだこれ。こわしたら、お宝が出るんじゃね？'],['ナギサ','だめだよ！ …でも、どうしよう。'],
+        ['@choice','p21','ほこらを、どうする？',['お供えをして、手をあわせる（敵よわめ）','かけらを持っていく（敵おおめ・ごほうび大）']],
+        IF('p21',0,[N('ナギサがそっと手をあわせると、月のかけらが、やさしく光った。'),['ユキネ','…ほこらが、よろこんでる。'],N('オニたちの気配が、すこしだけやわらいだ。')]),
+        IF('p21',1,[['ベニ','だいじょぶだって、ちょっと借りるだけ！'],N('かけらをとった瞬間、地面がゆれた。',{fx:'shake'}),['ライカ','ばかもの、オニが集まってきたぞ！']])],
+      post:[IF('p21',0,[N('ほこらから小さな光がとびたって、先の道をてらした。')]),IF('p21',1,[N('かけらは、手の中でふるえている。なにかを知らせたがっているようだ。')]),['ナギサ','…さびしそうな声が、きこえる。']]});
+    mk({name:'番外編 月うさぎの里',sub:'おびえる里に、ひびく足音',m0:6.2,par:960,bp:105,boss:'さとの大オニ',bk:'light',
+      waves:[{c:18,t:16,z:14},{t:18,z:14},{c:18,t:16,z:14},{c:18,t:18,z:16},{c:14,t:16,z:14,boss:1}],
+      pre:[['@title','番外編　だい3わ　月うさぎの里'],
+        N('ひっそりした里。月うさぎたちが、おびえて身をよせあっている。'),
+        ['ウサ丸','たすけて…！ オニが、泉をこわしにくるの！'],
+        IF('p21',1,[['ナギサ','あっ…そのかけら、もしかして。'],['ウサ丸','それ、泉のかけら…！ …でも、いまは、たすけてほしい！']]),
+        ['@choice','p22','ウサ丸のおねがい、どうする？',['里にのこって、みんなを守る（敵おおめ・ごほうび）','泉へ先まわりする（敵すくなめ・はやい）']],
+        IF('p22',0,[['ナギサ','だいじょうぶ。みんなで守るよ。'],['ウサ丸','…ありがとう！ ぼくも、おてつだいする！'],N('里のまわりを、オニが取りかこむ。')]),
+        IF('p22',1,[['ライカ','元をたたくほうがはやい。いくぞ。'],['ウサ丸','おねがい…！'],N('バスターたちは、泉へ走った。')])],
+      post:[IF('p22',0,[['ウサ丸','みんなのおかげで、里は無事だよ！']]),IF('p22',1,[['ウサ丸','泉は守れたよ。…でも、里がしんぱい。']]),['ナギサ','つぎは、ひび割れのもとへ。']]});
+    mk({name:'番外編 にせものの月',sub:'水面にうつる、もうひとつの月',m0:6.5,par:980,bp:105,boss:'かげオニ',bk:'poison',
+      waves:[{c:20,t:16,z:14},{t:18,z:16},{c:18,t:18,z:16},{c:20,t:18,z:16},{c:14,t:16,z:16,boss:1}],
+      pre:[['@title','番外編　だい4わ　にせものの月'],
+        N('泉のおく。水面に、もうひとつの月がうつっている。'),
+        ['ヤミヅキ','ようこそ、バスターさん。…ほんものの月は、さびしすぎる。',{fx:'dark'}],
+        ['ヤミヅキ','だから、ぜんぶ夜にしてしまおうと思ったのさ。'],
+        ['@choice','p23','ヤミヅキに、どう答える？',['話を聞く（敵よわめ）','ことわって、たたかう（敵つよめ・ごほうび大）']],
+        IF('p23',0,[['ナギサ','…なにが、さびしかったの？'],['ヤミヅキ','…………。',{fx:'dark'}],N('戦いは、すこしだけためらいがちに始まった。')]),
+        IF('p23',1,[['ベニ','夜だけの世界なんて、まっぴらだ！'],['ヤミヅキ','ならば、力で来い！',{fx:'flash'}]])],
+      post:[['ヤミヅキ','…まだ、おわりじゃない。月のはてで、まつ。',{fx:'dark'}]]});
+    mk({name:'番外編 月のはて',sub:'ひとりぼっちの王が待つ',m0:7.0,par:1000,bp:110,boss:'ヤミヅキ',bk:'king',
+      waves:[{c:20,t:18,z:16},{t:20,z:16},{c:20,t:18,z:18},{c:20,t:20,z:18},{c:14,t:18,z:18,boss:1}],
+      pre:[['@title','番外編　さいしゅうわ　月のはて'],
+        N('月のはて。そこには、ひとりぼっちのヤミヅキがいた。'),
+        ['ヤミヅキ','ずっと、ここで月をまっていた。だれも、よんでくれなかった。'],['ナギサ','…'],
+        ['@choice','p24','ヤミヅキに、なんて言う？',['いっしょに帰ろう','月はみんなのもの。かえしてもらう！']],
+        IF('p24',0,[['ナギサ','いっしょに帰ろう。ひとりは、さびしいよ。'],['ヤミヅキ','…うそだ。',{fx:'shake'}],['ヤミヅキ','うそでも…いい。さいごに、ためさせてくれ。']]),
+        IF('p24',1,[['ナギサ','月は、みんなのもの。だから、かえしてもらう！'],['ヤミヅキ','なら、うばってみろ！',{fx:'flash'}]])],
+      post:[IF('p24',0,[['ヤミヅキ','…………ありがとう。'],N('ヤミヅキのかげが、月のひかりに、そっととけた。'),IF('p22',0,[['ウサ丸','ヤミヅキ、こんどぼくの里にあそびにおいでよ！'],['ベニ','へへ、にぎやかになるな。']]),N('　【ハッピーエンド】　',{fx:'flash'})]),
+        IF('p24',1,[['ヤミヅキ','…まけた、か。'],N('かげは、月の光にきえた。夜の空に、ほんものの月が、いつまでもかがやいた。'),['ライカ','これで、ほんとうに終わりだ。'],N('　【月のおわり】　',{fx:'flash'})])]});
+
+    mk({name:'番外編 ヤミヅキのおとしもの',sub:'月のはてに、ひとつ残された光',m0:7.2,par:1020,bp:110,boss:'かげのわすれもの',bk:'poison',
+      waves:[{c:20,t:18,z:18},{t:20,z:18},{c:20,t:20,z:18},{c:22,t:20,z:18},{c:14,t:18,z:18,boss:1}],
+      pre:[['@title','番外編　あとだんし　ヤミヅキのおとしもの'],
+        N('エンディングのあと。月のはての地面に、小さな黒い光がころがっていた。'),
+        IF('p24',0,[['ナギサ','ヤミヅキの…おとしもの？']]),IF('p24',1,[['ナギサ','…ヤミヅキが、のこしていったのかな。']]),
+        ['@choice','p25','この光を、どうする？',['ひろって、あたためる（敵よわめ）','そっとしておく（敵つよめ・ごほうび大）']],
+        IF('p25',0,[N('光は、ナギサの手の中で、ほんのりあたたかくなった。'),['ユキネ','…オニの気配が、おだやかになった。']]),
+        IF('p25',1,[['ライカ','さわらないほうがいい。かげのものは、かげに返そう。'],N('そのとき、のこりの影がうごきだした。',{fx:'shake'})])],
+      post:[['ナギサ','…ヤミヅキ、また会えるかな。'],['ベニ','会えるって。月がある限りな！']]});
+    mk({name:'番外編 月うさぎのおまつり',sub:'ごほうびの夜に、さわぎが起きる',m0:7.4,par:1040,bp:115,boss:'おまつりオニ',bk:'light',
+      waves:[{c:22,t:20,z:18},{t:22,z:20},{c:22,t:20,z:20},{c:22,t:22,z:20},{c:16,t:20,z:20,boss:1}],
+      pre:[['@title','番外編　あとだんし　月うさぎのおまつり'],
+        N('月うさぎの里で、おまつりがひらかれた。ちょうちんの光が、夜空にうかんでいる。'),
+        ['ウサ丸','みんな、きてくれてありがとう！ ゆっくりしていってね！'],
+        N('そのとき、会場のはしで、オニたちがあばれはじめた。',{fx:'shake'}),
+        ['@choice','p26','まつりの夜を、どうまもる？',['みんなでおどりながら、あいてをする（敵おおめ・ごほうび）','見張りをして、すばやく追いはらう（敵すくなめ）']],
+        IF('p26',0,[['ベニ','おどりながらたたかうの、いいな！'],['ウサ丸','わあ！ すごーい！']]),
+        IF('p26',1,[['ライカ','ぬけがけをゆるすな。いっきにおさえるぞ。'],['ユキネ','…静かにね。']])],
+      post:[['ウサ丸','おまつり、もどそう！'],N('月うさぎたちの歌声が、夜空にひろがっていった。')]});
+    mk({name:'番外編 オニ王のリベンジ',sub:'さいごの、さいごの戦い',m0:8.0,par:1100,bp:120,boss:'オニ王ガロウズ',bk:'king',
+      waves:[{c:24,t:20,z:20},{t:24,z:22},{c:24,t:22,z:22},{c:24,t:24,z:22},{c:16,t:22,z:22,boss:1}],
+      pre:[['@title','番外編　とくべつへん　オニ王のリベンジ'],
+        N('おまつりのつぎの夜。空から、赤いかげが舞いおりた。',{fx:'red'}),
+        ['ガロウズ','バスターども！ あのとき負けたままでは、王の名がすたる！'],
+        ['ベニ','うわ、また来た！'],['ライカ','…いいだろう。きりがつくまでつきあおう。'],
+        ['@choice','p27','ガロウズに、どう向きあう？',['正々堂々と受けて立つ（そのまま・ごほうび）','ふいうちで先に動く（敵よわめ・むずかしい）']],
+        IF('p27',0,[['ガロウズ','ほう、逃げぬか。気にいった！'],N('王の声が、夜の空気をふるわせた。',{fx:'flash'})]),
+        IF('p27',1,[['ベニ','先手必勝！'],['ガロウズ','ぬかせ、小わっぱ！']])],
+      post:[['ガロウズ','…また、まけたか。しかし、わるくない夜だった。'],N('王は、ふっと笑って、月のむこうへ消えていった。'),N('　【おわり…？】　',{fx:'flash'})]});
+
+    mk({name:'番外編 月のかけ橋',sub:'空にかかる、光の道',m0:8.4,par:1120,bp:120,boss:'はしの番人',bk:'wind',
+      waves:[{c:24,t:20,z:20},{t:24,z:22},{c:24,t:22,z:22},{c:26,t:24,z:22},{c:16,t:22,z:22,boss:1}],
+      pre:[['@title','番外編　第二部　だい1わ　月のかけ橋'],
+        N('ガロウズが去った夜。空に、一本の光の橋がかかった。'),
+        ['ウサ丸','…あれ、月のむこうの国につづく橋だよ。ずっと昔に閉じたはずなのに！'],
+        IF('p24',0,[['ナギサ','ヤミヅキが、ひらいてくれたのかな…。']]),
+        IF('p24',1,[['ライカ','ヤミヅキの力が、まだ残っているのか。']]),
+        ['@choice','p28','橋を、どうわたる？',['みんなで元気よくわたる（敵おおめ・ごほうび）','ひとりずつ、そっとわたる（敵すくなめ）']],
+        IF('p28',0,[['ベニ','ぜんいん突撃ー！'],['ユキネ','…うるさい。'],N('にぎやかな足音に、橋の番人が目をさました。',{fx:'shake'})]),
+        IF('p28',1,[['ユキネ','しずかに…そっと。'],['ベニ','おれ、じっとしてるの苦手なんだけど…'],N('橋の番人は、まだ半分ねむっている。')])],
+      post:[['ウサ丸','わたれた…！ ここが、月のむこうの国だよ。'],['ナギサ','きれい…。星が、すぐそこにある。']]});
+    mk({name:'番外編 ほしぞらの市場',sub:'星のかけらを売る、ふしぎな市',m0:8.8,par:1150,bp:125,boss:'いちばのヌシ',bk:'giant',
+      waves:[{c:26,t:22,z:22},{t:26,z:22},{c:26,t:24,z:24},{c:26,t:26,z:24},{c:18,t:24,z:24,boss:1}],
+      pre:[['@title','番外編　第二部　だい2わ　ほしぞらの市場'],
+        N('橋のむこうは、星がならぶ夜の市場。月うさぎたちが、屋台をひらいている。'),
+        ['ホシカゲ','いらっしゃい、いらっしゃい！ 星のあめ、ひとつ一ばん星だよ！'],
+        ['ベニ','うまそう！ ほしい！'],['ライカ','…まて。あの店の裏、オニがのぞいているぞ。'],
+        ['@choice','p29','ホシカゲとの取り引きは？',['星のあめを買う（敵よわめ）','ねぎって、ねぎって、ねぎり倒す（敵つよめ・ごほうび大）']],
+        IF('p29',0,[['ホシカゲ','まいどあり！ おまけに、星のひかりもつけとくよ！'],N('あめをなめると、体がかるくなった。')]),
+        IF('p29',1,[['ベニ','もうちょっと安く！ もうちょっと！'],['ホシカゲ','…お客さん、それはやりすぎ。'],N('怒った屋台のオニたちが、いっせいに立ちあがった。',{fx:'shake'})])],
+      post:[['ホシカゲ','ふう、助かったよ。お礼に、いい話をおしえよう。'],['ホシカゲ','この先の王宮に、「ほんものの月の王さま」がいるんだ。']]});
+    mk({name:'番外編 月のむこうの王さま',sub:'ほんとうの月を守るひと',m0:9.5,par:1200,bp:130,boss:'ツクヨ',bk:'king',
+      waves:[{c:28,t:24,z:24},{t:28,z:26},{c:28,t:26,z:26},{c:28,t:28,z:26},{c:18,t:26,z:26,boss:1}],
+      pre:[['@title','番外編　第二部　さいしゅうわ　月のむこうの王さま'],
+        N('月のむこうの王宮。しずかな広間の奥で、白い着物の王さまが待っていた。'),
+        ['ツクヨ','…ようこそ。ここまで来たのは、そなたたちが、はじめてだ。'],
+        IF('p24',0,[['ツクヨ','ヤミヅキに手をさしのべたそうだな。…ありがとう。']]),
+        IF('p24',1,[['ツクヨ','ヤミヅキに、月をかえしてくれたのだな。礼をいう。']]),
+        ['ツクヨ','では、ひとつ、たしかめさせてほしい。そなたたちの光を。'],
+        ['@choice','p30','ツクヨに、どうこたえる？',['てあわせを、おねがいする（そのまま・ごほうび）','ごあいさつだけにして、ゆずる（敵すくなめ）']],
+        IF('p30',0,[['ナギサ','よろしくおねがいします！'],['ツクヨ','…いい目だ。'],N('広間に、月のひかりがあふれた。',{fx:'flash'})]),
+        IF('p30',1,[['ナギサ','わたしたちは、ごあいさつにきただけです。'],['ツクヨ','…それでも、しるしはのこしていこう。']])],
+      post:[IF('p30',0,[['ツクヨ','…合格だ。月のひかりを、これからもたのむぞ。']]),IF('p30',1,[['ツクヨ','…やさしいのだな。そなたたちらしい。']]),
+        N('月のむこうの国に、ゆっくりと朝がおとずれた。'),
+        IF('p22',0,[['ウサ丸','里のみんなにも、おみやげ話ができるね！']]),
+        N('　【第二部　おわり】　',{fx:'flash'})]});
+  }
+  addStages();
+  /* 出撃のたびに、えらんだ効果をもとにもどす */
+  const _lq=launchQuest;launchQuest=function(d,s){try{if(s>=19){const st=STAGES[s];if(st&&st.w0){st.waves=JSON.parse(st.w0);st.m0=st.m00;st.bn=null}}}catch(_){}return _lq.apply(this,arguments)};
+  /* ごほうび */
+  const _f=finishRun;finishRun=function(win){const r=_f.apply(this,arguments);
+    try{if(win&&G.mode==='quest'&&G.cfg.s>=19){const st=STAGES[G.cfg.s],b=st&&st.bn;if(b){const m=(G.cfg.d||0)+1,coin=b.coin*m;WAL.coin+=coin;let t='🪙+'+coin;if(b.mat){addMat(b.mat[0],b.mat[1]);t+='　💎+'+b.mat[1]}saveWal();st.bn=null;
+      setTimeout(()=>{try{toast('CLEAR','えらんだ道のごほうび',t,'#ffd24a','🎁')}catch(_){}},900)}}}catch(_){}return r};
+  /* ---- マップのならび：3列×8段 ---- */
+  /* ---- 称号 ---- */
+  const cl=(d,s)=>{try{return !!cleared(d,s)}catch(_){return false}};
+  const t66=TITLES68.find(t=>t.id==='f66'),t74=TITLES68.find(t=>t.id==='f74');
+  const first19=d=>{for(let s=0;s<19;s++)if(!cl(d,s))return false;return true};
+  if(t66)t66.ok=()=>first19(0);if(t74)t74.ok=()=>first19(2);
+  const has=(a)=>Object.keys(a).every(k=>CH[k]===a[k]);
+  TITLES68.push(
+    {id:'f78',n:'分かれ道の旅人',d:'番外編で、選択肢をえらぶ',ok:()=>Object.keys(CH).length>0},
+    {id:'f79',n:'やさしいバスター',d:'番外編を、やさしい選択だけでクリア',ok:()=>cl(0,23)&&has({p21:0,p22:0,p23:0,p24:0})},
+    {id:'f80',n:'ごうけつバスター',d:'番外編を、力わざの選択だけでクリア',ok:()=>cl(0,23)&&has({p21:1,p22:1,p23:1,p24:1})},
+    {id:'f91',n:'月のむこうへ',d:'第二部のさいごまでクリア（全30ステージ）',ok:()=>cl(0,29)},
+    {id:'f92',n:'ねぎり倒し',d:'ほしぞらの市場で、ねぎって、ねぎり倒してクリア',ok:()=>(window.CH263||{}).p29===1&&cl(0,28)},
+    {id:'f82',n:'つきのおわり、はじまり',d:'番外編の最後までクリア（全27ステージ）',ok:()=>cl(0,26)},
+    {id:'f81',n:'真・全国制覇',d:'番外編までの全24ステージを（並で）クリア',ok:()=>{for(let s=0;s<24;s++)if(!cl(0,s))return false;return STAGES.length>=24}}
+  );
+})();
+
+
+/* v264: 動きのリアルさ — 足音のほこり／踏みこみ（殴りで前へ一歩）／ダメージを受けた時ののけぞり／敵が殴られて後ろへよろける */
+(function(){
+  const D=[];let lastT=0;
+  const gt=()=>{try{return G.t}catch(_){return 0}};
+  /* ほこり：歩いた距離で出す。味方も敵も */
+  function walkDust(o,pitch,big){
+    const lx=o._lx264===undefined?o.x:o._lx264,ly=o._ly264===undefined?o.y:o._ly264;o._lx264=o.x;o._ly264=o.y;
+    const d=Math.hypot(o.x-lx,o.y-ly);if(d>60)return;o._dd264=(o._dd264||0)+d;
+    if(o._dd264>pitch){o._dd264=0;if(D.length<26)D.push({x:o.x-(o.x-lx)*3+(Math.random()-.5)*6,y:o.y-2,t:gt(),r:big?9:5,a:Math.atan2(o.y-ly,o.x-lx)})}}
+  function drawDust(){
+    if(!D.length)return;const t=gt();
+    for(let i=D.length-1;i>=0;i--){const q=D[i],u=(t-q.t)/.45;if(u>=1||u<0){D.splice(i,1);continue}
+      g.save();g.globalAlpha=.32*(1-u);g.fillStyle='#d9cdb8';g.beginPath();g.ellipse(q.x-Math.cos(q.a)*u*10,q.y-u*8,q.r*(1+u*1.2),q.r*.55*(1+u),0,0,6.3);g.fill();g.restore()}}
+  const light=()=>{try{return !FXL&&QMODE!=='l'&&G.E.length<=14}catch(_){return false}};
+  /* 受けた時 */
+  const _hp=hurtP;hurtP=function(p,dmg){const r=_hp.apply(this,arguments);try{if(p&&dmg>0&&!p.down){let n=null,bd=1e9;for(const e of G.E){if(e.dead)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;n=e}}
+      const a=n?Math.atan2(p.y-n.y,p.x-n.x):(p.fx<0?0:Math.PI);p._hr264={t:gt(),a,s:Math.min(1.4,.6+dmg/Math.max(1,p.maxhp||100)*4)}}}catch(_){}return r};
+  /* 敵が殴られた時 */
+  const _he=hitE;hitE=function(e,dmg,src){const r=_he.apply(this,arguments);try{if(e&&src&&e.type!=='boss'&&dmg>0)e._hr264={t:gt(),a:Math.atan2(e.y-src.y,e.x-src.x),s:Math.min(1.5,.5+dmg/Math.max(1,e.maxhp||e.hp+dmg||100)*3)}}catch(_){}return r};
+  const _dp=drawPlayer;
+  drawPlayer=function(p){
+    let ox=0,oy=0,k=0,use=false;
+    try{if(!p.down&&!G.over){
+      const t=gt(),h=p._hr264;
+      if(h){const u=(t-h.t)/.32;if(u>=0&&u<1){const e=Math.sin(u*Math.PI)*(1-u*.4)*h.s;ox+=Math.cos(h.a)*10*e;oy+=Math.sin(h.a)*5*e;k+=-Math.cos(h.a)*.22*e;use=true}else if(u>=1)p._hr264=null}
+      if(p.swT!==undefined&&p.swDur&&p.swT>=0&&p.swT<p.swDur&&!p._h115){const u=p.swT/p.swDur,s=Math.sin(Math.min(1,u)*Math.PI),sg=p.fx<0?-1:1;ox+=sg*s*9;use=true}
+      if(light()&&p===G.L){walkDust(p,34,false)}else if(light()&&!p._lx264)p._lx264=p.x;
+      else if(light())walkDust(p,40,false)}}catch(_){}
+    if(p===(G&&G.L)){try{drawDust()}catch(_){}}
+    if(!use)return _dp.apply(this,arguments);
+    g.save();g.translate(ox,oy);if(k){g.translate(p.x,p.y);g.transform(1,0,k,1,0,0);g.translate(-p.x,-p.y)}
+    try{return _dp.apply(this,arguments)}finally{g.restore()}};
+  const _de=drawEnemy;
+  drawEnemy=function(e){
+    let ox=0,oy=0,k=0,use=false;
+    try{if(!G.over&&!(e.hp<=0)&&!FXL){const h=e._hr264;
+      if(h){const u=(gt()-h.t)/.28;if(u>=0&&u<1){const s=Math.sin(u*Math.PI)*(1-u*.3)*h.s;ox+=Math.cos(h.a)*9*s;oy+=Math.sin(h.a)*4*s;k+=Math.cos(h.a)*.18*s;use=true}else if(u>=1)e._hr264=null}
+      if(e.type!=='boss'&&light())walkDust(e,56,false)}}catch(_){}
+    if(!use)return _de.apply(this,arguments);
+    g.save();g.translate(ox,oy);if(k){g.translate(e.x,e.y);g.transform(1,0,k,1,0,0);g.translate(-e.x,-e.y)}
+    try{return _de.apply(this,arguments)}finally{g.restore()}};
+})();
+
+
+/* v265: 動きのリアルさ2 — 向きをかえる時のひねり／殴りおわりのもどり／ダメージ時の画面のほんのゆれ */
+(function(){
+  const gt=()=>{try{return G.t}catch(_){return 0}};
+  const ok=()=>{try{return !FXL&&QMODE!=='l'}catch(_){return false}};
+  function turn(o,isP){
+    const sg=(o.fx!==undefined?o.fx:(o.dir!==undefined?o.dir:1))<0?-1:1;
+    if(o._sg265===undefined){o._sg265=sg;return null}
+    if(sg!==o._sg265){o._sg265=sg;o._tn265=gt()}
+    if(o._tn265!==undefined){const u=(gt()-o._tn265)/.16;if(u>=0&&u<1){const s=Math.sin(u*Math.PI);return{sx:1-.12*s,sy:1+.05*s}}else if(u>=1)o._tn265=undefined}
+    return null}
+  function settle(p){
+    if(p.swT===undefined||!p.swDur)return null;
+    if(p.swT>=p.swDur){const u=(p.swT-p.swDur)/.22;if(u>=0&&u<1){const s=Math.sin(u*Math.PI*2)*(1-u);return{sx:1+.05*s,sy:1-.06*s}}}
+    return null}
+  const _dp=drawPlayer;
+  drawPlayer=function(p){
+    let m=null;try{if(ok()&&!p.down&&!G.over){m=turn(p,1);const s=settle(p);if(s)m=m?{sx:m.sx*s.sx,sy:m.sy*s.sy}:s}}catch(_){}
+    if(!m)return _dp.apply(this,arguments);
+    g.save();g.translate(p.x,p.y);g.scale(m.sx,m.sy);g.translate(-p.x,-p.y);
+    try{return _dp.apply(this,arguments)}finally{g.restore()}};
+  const _de=drawEnemy;
+  drawEnemy=function(e){
+    let m=null;try{if(ok()&&!G.over&&!(e.hp<=0)&&e.type!=='boss'&&G.E.length<=12)m=turn(e,0)}catch(_){}
+    if(!m)return _de.apply(this,arguments);
+    g.save();g.translate(e.x,e.y);g.scale(m.sx,m.sy);g.translate(-e.x,-e.y);
+    try{return _de.apply(this,arguments)}finally{g.restore()}};
+})();
+
+
+/* v267: 技を10個追加 */
+(function(){
+  function init267(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const near=(p,r)=>enm(p.x,p.y,r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+    const slow=(e,t)=>{try{e.slow=Math.max(e.slow||0,t)}catch(_){}};
+    const ln=(p,a,len,w,fn)=>{for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<len&&pe<e.r+w)fn(e)}};
+    const fa=p=>Math.atan2(p.fy||0,p.fx||1);
+    sk('headbutt267',{n:'ずつき',cd:7,tag:'とっしん',icon:'dashbolt',bc:'#ffd0a0',unl:1,desc:'前にとびこんで、ずつきでスタン',ai:(p,c)=>c(240)>=1,
+      fn:p=>{cast(p,'dual',.8);const a=fa(p);p.lg={t:.16,vx:Math.cos(a)*750,vy:Math.sin(a)*750};timed(.1,()=>{snd('hit');shk(.2);for(const e of enm(p.x,p.y,80))hitE(e,p.d.atk*1.3,p,260,.8)})}});
+    sk('stormcall267',{n:'あらしをよぶ',cd:20,tag:'かみなり',icon:'bolt',bc:'#c8d8ff',unl:4,desc:'いかずちと風で、あたり一面をうちつづける',ai:(p,c)=>c(480)>=3,
+      fn:p=>{cast(p,'pray',1);for(let k=0;k<8;k++)timed(.2+k*.25,()=>{const l=enm(p.x,p.y,480);const e=l[(Math.random()*l.length)|0];if(!e)return;M('hit_thunder',e.x,e.y-12,170,.28);ring(e.x,e.y,70,'#c8d8ff',.2,4);snd('boom');hitE(e,p.d.atk*1.0,p,80,.1)})}});
+    sk('bladewave267',{n:'けんあつ',cd:10,tag:'きる',icon:'blades',bc:'#e8f0ff',unl:2,desc:'斬撃の波を2回、前へとばす',ai:(p,c)=>c(420)>=1,
+      fn:p=>{cast(p,'sweep',.8);const a=fa(p);for(let k=0;k<2;k++)timed(.1+k*.25,()=>{if(p.down)return;snd('hit');ln(p,a,440,50,e=>{M('slash_wind',e.x,e.y-12,150,.2);hitE(e,p.d.atk*1.2,p,150,.1)})})}});
+    sk('coldfog267',{n:'つめたいきり',cd:15,tag:'こおり',icon:'frost',bc:'#cfeaff',unl:3,desc:'こい霧で、まわりの敵をこおらせる',ai:(p,c)=>c(320)>=3,
+      fn:p=>{cast(p,'pray',.9);for(let k=0;k<3;k++)timed(.1+k*.5,()=>{ring(p.x,p.y,320,'#cfeaff',.5,4);snd('hit');for(const e of enm(p.x,p.y,320)){hitE(e,p.d.atk*.5,p,10,0);slow(e,3);e.stun=Math.max(e.stun||0,.25)}})}});
+    sk('flamewheel267',{n:'ほのおのかざぐるま',cd:12,tag:'ほのお',icon:'fire',bc:'#ff8a3a',unl:3,desc:'炎をまとって回り、まわりを6回やく',ai:(p,c)=>c(220)>=2,
+      fn:p=>{cast(p,'sweep',1);for(let k=0;k<6;k++)timed(.1+k*.15,()=>{if(p.down)return;M('hit_fire',p.x+Math.cos(k*1.05)*90,p.y+Math.sin(k*1.05)*60-10,120,.2);snd('hit');for(const e of enm(p.x,p.y,220))hitE(e,p.d.atk*.7,p,70,0)})}});
+    sk('rescue267',{n:'きゅうえんのひかり',cd:24,tag:'かいふく',icon:'heal',bc:'#9fffb0',unl:4,desc:'たおれた仲間をふっかつさせる',ai:(p,c)=>G.P.some(q=>q.down),
+      fn:p=>{cast(p,'pray',1);const q=G.P.find(x=>x.down);if(!q)return;try{ring(q.x,q.y,160,'#9fffb0',.6,6);snd('heal');q.down=false;q.hp=Math.max(1,q.d.hp*.4);q.inv=Math.max(q.inv||0,1.5)}catch(_){}}});
+    sk('weakpoint267',{n:'じゃくてんつき',cd:11,tag:'とっしん',icon:'blades',bc:'#ffe0a0',unl:3,desc:'いちばんHPの低い敵に、つよい一撃',ai:(p,c)=>c(500)>=1,
+      fn:p=>{cast(p,'dual',.8);const t=G.E.filter(e=>!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<500).sort((a,b)=>a.hp-b.hp)[0];if(!t)return;timed(.2,()=>{if(t.dead)return;M('hit_light',t.x,t.y-12,170,.3);ring(t.x,t.y,80,'#ffe0a0',.25,5);shk(.3);snd('boom');hitE(t,p.d.atk*2.6,p,200,.3)})}});
+    sk('mirrorshield267',{n:'かがみのたて',cd:18,tag:'まもり',icon:'guard',bc:'#d8e8ff',unl:3,desc:'1.5秒むてき。とじたとき、まわりをはじく',ai:(p,c)=>G.E.some(e=>!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<200),
+      fn:p=>{cast(p,'guard2',.9);p.inv=Math.max(p.inv||0,1.5);ring(p.x,p.y,90,'#d8e8ff',.4,6);timed(1.5,()=>{if(p.down)return;ring(p.x,p.y,220,'#d8e8ff',.4,8);shk(.3);snd('boom');for(const e of enm(p.x,p.y,220))hitE(e,p.d.atk*1.4,p,320,.4)})}});
+    sk('swarmbite267',{n:'むらがるきば',cd:13,tag:'ひきよせ',icon:'dark',bc:'#c08060',unl:3,desc:'けものの群れが、まわりの敵にかみつく',ai:(p,c)=>c(320)>=2,
+      fn:p=>{cast(p,'cast2',.8);for(let k=0;k<7;k++)timed(.1+k*.15,()=>{const l=enm(p.x,p.y,320);const e=l[(Math.random()*l.length)|0];if(!e)return;M('slash_wind',e.x,e.y-10,130,.18);snd('hit');hitE(e,p.d.atk*.8,p,90,0)})}});
+    sk('starlight267',{n:'ほしあかり',cd:17,tag:'ひかり',icon:'light',bc:'#fff6c0',unl:4,desc:'星の光で、敵にダメージ。味方はすこし回復',ai:(p,c)=>c(420)>=2,
+      fn:p=>{cast(p,'pray',1);for(let k=0;k<4;k++)timed(.2+k*.35,()=>{if(p.down)return;ring(p.x,p.y,260+k*40,'#fff6c0',.45,5);snd('hit');for(const e of enm(p.x,p.y,260+k*40))hitE(e,p.d.atk*.9,p,100,0);for(const q of G.P)if(!q.down)healP(q,q.d.hp*.025)})}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init267()}catch(e){}};
+})();
+
+
+/* v268: 敵の攻撃前のしゃがみ（ため）と、攻撃した瞬間ののび */
+(function(){
+  const gt=()=>{try{return G.t}catch(_){return 0}};
+  const _de=drawEnemy;
+  drawEnemy=function(e){
+    let sx=1,sy=1,ox=0,use=false;
+    try{if(!FXL&&QMODE!=='l'&&!G.over&&!(e.hp<=0)&&G.E.length<=14){
+      const w=(e.wind>0)||e.st==='cwind'||e.st==='swind';
+      if(w){e._w268=1;const t=gt();sx=1.07;sy=.92;ox=Math.sin(t*60)*1.4;use=true}
+      else if(e._w268){e._w268=0;e._r268=gt()}
+      if(!w&&e._r268!==undefined){const u=(gt()-e._r268)/.14;if(u>=0&&u<1){const s=Math.sin(u*Math.PI);sx=1-.06*s;sy=1+.12*s;use=true}else if(u>=1)e._r268=undefined}}}catch(_){}
+    if(!use)return _de.apply(this,arguments);
+    g.save();g.translate(e.x+ox,e.y);g.scale(sx,sy);g.translate(-e.x,-e.y);
+    try{return _de.apply(this,arguments)}finally{g.restore()}};
+})();
+
+
+/* v269: ストーリー一覧に「えらんだ道」のリセット */
+(function(){
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||n.id!=='sl257')continue;
+    const w=n.firstElementChild&&n.children[1];const box=n.children[1];if(!box)continue;
+    const c=window.CH263||{},cnt=Object.keys(c).length;
+    const b=document.createElement('button');b.className='mid';b.style.cssText='display:block;margin:10px auto;font-size:13px;padding:7px 14px';
+    b.textContent=cnt?'🔄 番外編でえらんだ道をリセット（'+cnt+'こ）':'番外編でえらんだ道：まだなし';
+    b.onclick=()=>{if(!cnt)return;if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='もう一度おすと、リセットします';return}
+      for(const k of Object.keys(c))delete c[k];try{localStorage.removeItem('oni_ch263')}catch(_){}b.textContent='リセットしました';b.dataset.s='2'};
+    box.insertBefore(b,box.lastElementChild)}}).observe(document.body,{childList:true});
+})();
+
+
+/* v270: 回避のモーション — かいひ中は体をなびかせ、止まる時にしゃがんで受けとめる */
+(function(){
+  const gt=()=>{try{return G.t}catch(_){return 0}};
+  const _dp=drawPlayer;
+  drawPlayer=function(p){
+    let sx=1,sy=1,k=0,use=false;
+    try{if(!FXL&&QMODE!=='l'&&!p.down&&!G.over){
+      if(p.dg){p._dg270=1;const vx=p.dg.vx||0;sx=1.1;sy=.92;k=-vx*.28;use=true}
+      else if(p._dg270){p._dg270=0;p._de270=gt()}
+      if(!p.dg&&p._de270!==undefined){const u=(gt()-p._de270)/.2;if(u>=0&&u<1){const s=Math.sin(u*Math.PI);sx=1+.08*s;sy=1-.12*s;use=true}else if(u>=1)p._de270=undefined}}}catch(_){}
+    if(!use)return _dp.apply(this,arguments);
+    g.save();g.translate(p.x,p.y);if(k)g.transform(1,0,k,1,0,0);g.scale(sx,sy);g.translate(-p.x,-p.y);
+    try{return _dp.apply(this,arguments)}finally{g.restore()}};
+})();
+
+
+/* v271: 番外編の選択にちなんだ称号5つ */
+(function(){
+  const cl=(d,s)=>{try{return !!cleared(d,s)}catch(_){return false}};
+  const C=()=>window.CH263||{};
+  TITLES68.push(
+   {id:'f83',n:'ほこらをこわした男',d:'番外編2で「かけらを持っていく」をえらんでクリア',ok:()=>C().p21===1&&cl(0,20)},
+   {id:'f84',n:'聞き上手',d:'番外編4で「話を聞く」をえらんでクリア',ok:()=>C().p23===0&&cl(0,22)},
+   {id:'f85',n:'ヤミヅキの友だち',d:'番外編5で「いっしょに帰ろう」をえらんでクリア',ok:()=>C().p24===0&&cl(0,23)},
+   {id:'f86',n:'まつりの夜の主役',d:'番外編26で「おどりながらあいてをする」をえらんでクリア',ok:()=>C().p26===0&&cl(0,25)},
+   {id:'f87',n:'ふいうち上等',d:'番外編27で「ふいうちで先に動く」をえらんでクリア',ok:()=>C().p27===1&&cl(0,26)}
+  );
+})();
+
+
+/* v273: 技を8個追加 */
+(function(){
+  function init273(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const near=(p,r)=>enm(p.x,p.y,r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+    const slow=(e,t)=>{try{e.slow=Math.max(e.slow||0,t)}catch(_){}};
+    const fa=p=>Math.atan2(p.fy||0,p.fx||1);
+    const ln=(p,a,len,w,fn)=>{for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<len&&pe<e.r+w)fn(e)}};
+    sk('backstep273',{n:'バックステップぎり',cd:8,tag:'きる',icon:'blades',bc:'#d0e0ff',unl:1,desc:'うしろにさがりながら、前の敵をきる',ai:(p,c)=>c(180)>=1,
+      fn:p=>{cast(p,'sweep',.8);const a=fa(p);p.lg={t:.14,vx:-Math.cos(a)*500,vy:-Math.sin(a)*500};timed(.08,()=>{snd('hit');for(const e of enm(p.x+Math.cos(a)*60,p.y+Math.sin(a)*60,130)){M('slash_wind',e.x,e.y-12,140,.2);hitE(e,p.d.atk*1.3,p,160,.15)}})}});
+    sk('rockfall273',{n:'いわおとし',cd:12,tag:'じしん',icon:'nova',bc:'#c8a878',unl:3,desc:'頭の上から大きな岩を5こおとす',ai:(p,c)=>c(500)>=2,
+      fn:p=>{cast(p,'cast2',.8);for(let k=0;k<5;k++)timed(.15+k*.2,()=>{const l=enm(p.x,p.y,500);const e=l[(Math.random()*l.length)|0];if(!e)return;const x=e.x,y=e.y;ring(x,y,70,'#c8a878',.25,4);timed(.25,()=>{ring(x,y,100,'#c8a878',.3,6);shk(.25);snd('boom');for(const q of enm(x,y,100))hitE(q,p.d.atk*1.3,p,180,.3)})})}});
+    sk('healpulse273',{n:'いやしのはどう',cd:16,tag:'かいふく',icon:'heal',bc:'#b0ffc0',unl:3,desc:'4回、波のように、みんなを回復',ai:(p,c)=>G.P.some(q=>!q.down&&q.hp<q.d.hp*.7),
+      fn:p=>{cast(p,'pray',1);for(let k=0;k<4;k++)timed(.2+k*.5,()=>{if(p.down)return;ring(p.x,p.y,120+k*70,'#b0ffc0',.45,4);snd('heal');for(const q of G.P)if(!q.down&&Math.hypot(q.x-p.x,q.y-p.y)<120+k*70+40)healP(q,q.d.hp*.05)})}});
+    sk('thunderfist273',{n:'いかずちのこぶし',cd:9,tag:'なぐる',icon:'bolt',bc:'#fff080',unl:2,desc:'雷をまとった拳で、3連打',ai:(p,c)=>c(150)>=1,
+      fn:p=>{cast(p,'dual',.9);for(let k=0;k<3;k++)timed(.1+k*.14,()=>{if(p.down)return;const t=near(p,160)[0];if(!t)return;M('hit_thunder',t.x,t.y-12,130,.2);snd('hit');hitE(t,p.d.atk*.95,p,100,.1)})}});
+    sk('icewall273',{n:'こおりのかべ',cd:15,tag:'こおり',icon:'frost',bc:'#bfeaff',unl:3,desc:'前に氷のかべ。ふれた敵をおしかえしておそく',ai:(p,c)=>c(300)>=2,
+      fn:p=>{cast(p,'pray',.8);const a=fa(p);timed(.15,()=>{if(p.down)return;ring(p.x+Math.cos(a)*120,p.y+Math.sin(a)*120,120,'#bfeaff',.5,8);snd('hit');ln(p,a,280,70,e=>{hitE(e,p.d.atk*.9,p,300,.3);slow(e,3)})})}});
+    sk('burningfist273',{n:'ばくえんけん',cd:11,tag:'なぐる',icon:'fire',bc:'#ff8040',unl:3,desc:'炎の拳で前を大きくなぐる',ai:(p,c)=>c(200)>=1,
+      fn:p=>{cast(p,'dual',1);const a=fa(p);timed(.2,()=>{if(p.down)return;M('hit_fire',p.x+Math.cos(a)*110,p.y+Math.sin(a)*110-10,220,.3);shk(.35);snd('boom');ln(p,a,260,60,e=>hitE(e,p.d.atk*2.2,p,300,.4))})}});
+    sk('nightveil273',{n:'よるのとばり',cd:18,tag:'やみ',icon:'dark',bc:'#6a4ab8',unl:4,desc:'敵を暗やみで長くおそくして、まとめてきざむ',ai:(p,c)=>c(380)>=3,
+      fn:p=>{cast(p,'pray',1);for(let k=0;k<4;k++)timed(.15+k*.35,()=>{if(p.down)return;ring(p.x,p.y,380,'#6a4ab8',.5,5);snd('hit');for(const e of enm(p.x,p.y,380)){hitE(e,p.d.atk*.6,p,20,0);slow(e,4)}})}});
+    sk('lastlight273',{n:'さいごのひかり',cd:26,tag:'ひかり',icon:'light',bc:'#fffbd0',unl:5,desc:'まわりの敵に大ダメージ。味方も回復',ai:(p,c)=>c(360)>=3,
+      fn:p=>{cast(p,'pray',1.1);timed(.6,()=>{if(p.down)return;ring(p.x,p.y,380,'#fffbd0',.6,10);flash&&flash('#fffbd0',.3);shk(.5);snd('boom');for(const e of enm(p.x,p.y,380)){M('hit_light',e.x,e.y-12,180,.3);hitE(e,p.d.atk*2.6,p,220,.4)}for(const q of G.P)if(!q.down)healP(q,q.d.hp*.1)})}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init273()}catch(e){}};
+})();
+
+
+/* v274: 強化えらびに8つ追加（ふっとばし/スタン/とどめ/ふいうち/ぜっきょう/撃破回復/必殺ため/金運） */
+(function(){
+  if(PERKS.some(k=>k.id==='kb274'))return;
+  PERKS.push(
+   {id:'kb274',n:'ふっとばし',ic:'💥',d:'敵をふっとばす力 +35%',c:'#ffb06a'},
+   {id:'st274',n:'スタンづき',ic:'💫',d:'こうげきで、敵が少しひるむ',c:'#ffe88a'},
+   {id:'ex274',n:'とどめのいちげき',ic:'🎯',d:'HP30%以下の敵に +25%ダメージ',c:'#ff7a7a'},
+   {id:'fs274',n:'ふいうち',ic:'🗡',d:'ほぼ元気な敵への最初の一撃 +20%',c:'#c8b0ff'},
+   {id:'lt274',n:'ぜっきょう',ic:'🔥',d:'自分のHPが35%以下だと、こうげき +25%',c:'#ff9a4a'},
+   {id:'kh274',n:'げきはの活力',ic:'🍀',d:'敵をたおすと、味方全員がすこし回復',c:'#8affa0'},
+   {id:'ug274',n:'必殺ためやすい',ic:'🌟',d:'こうげきが当たると必殺ゲージがたまる',c:'#fff08a'},
+   {id:'co274',n:'金運',ic:'🪙',d:'クリア時のコインが少しふえる',c:'#ffd24a'}
+  );
+  const _h=hitE;hitE=function(e,dmg,src,kb,stun){
+    let alive=false,o=null;
+    try{if(G&&G.pk&&e&&!e.dead){o=pkOwner(src);if(o){alive=true;const k=G.pk;
+      if(k.kb274)kb=(kb||0)*(1+.35*k.kb274);
+      if(k.st274)stun=Math.max(stun||0,.12*k.st274);
+      if(k.ex274&&e.maxhp&&e.hp<=e.maxhp*.3)dmg*=1+.25*k.ex274;
+      if(k.fs274&&e.maxhp&&e.hp>=e.maxhp*.95)dmg*=1+.2*k.fs274;
+      if(k.lt274&&o.maxhp&&o.hp<=o.maxhp*.35)dmg*=1+.25*k.lt274;
+      if(k.ug274&&o.ult!==undefined&&!G.over)o.ult=Math.min(100,o.ult+.35*k.ug274)}}}catch(_){}
+    const r=_h.call(this,e,dmg,src,kb,stun);
+    try{if(alive&&G.pk.kh274&&(e.dead||e.hp<=0)&&!G.noheal)for(const p of G.P)if(!p.down)p.hp=Math.min(p.maxhp,p.hp+p.maxhp*.012*G.pk.kh274)}catch(_){}
+    return r};
+  const _f=finishRun;finishRun=function(win){const r=_f.apply(this,arguments);
+    try{if(win&&G&&G.pk&&G.pk.co274){const c=Math.round(40*G.pk.co274*(G.wave||1)/2);if(c>0){WAL.coin+=c;saveWal();setTimeout(()=>{try{toast('PERK','金運','🪙+'+c,'#ffd24a','🪙')}catch(_){}},1300)}}}catch(_){}return r};
+})();
+
+
+/* v275: 強化えらびにさらに3つ（すばやい回避／わざ返し／とげのよろい） */
+(function(){
+  if(PERKS.some(k=>k.id==='dg275'))return;
+  PERKS.push(
+   {id:'dg275',n:'すばやい回避',ic:'💨',d:'回避のクールタイムが早く回復',c:'#9ad8ff'},
+   {id:'cr275',n:'わざ返し',ic:'🔁',d:'こうげきが当たると、わざのクールタイム短縮',c:'#9af0c8'},
+   {id:'th275',n:'とげのよろい',ic:'🦔',d:'ダメージを受けると、近くの敵にはねかえす',c:'#ffa0a0'}
+  );
+  const _h=hitE;hitE=function(e,dmg,src){
+    try{if(G&&G.pk&&G.pk.cr275&&e&&!e.dead){const o=pkOwner(src);if(o&&o.cd){const v=.05*G.pk.cr275;o.cd[0]=Math.max(0,o.cd[0]-v);o.cd[1]=Math.max(0,o.cd[1]-v)}}}catch(_){}
+    return _h.apply(this,arguments)};
+  const _hp=hurtP;hurtP=function(p,dmg){
+    const r=_hp.apply(this,arguments);
+    try{if(G&&G.pk&&G.pk.th275&&dmg>0&&G.P.indexOf(p)>=0&&!G._th275){G._th275=1;let n=null,bd=260;for(const e of G.E){if(e.dead)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;n=e}}
+      if(n)hitE(n,Math.min(dmg*.35*G.pk.th275,(p.d&&p.d.atk||50)*3),p,120,0);G._th275=0}}catch(_){G._th275=0}
+    return r};
+  const _u=update;update=function(dt){_u.apply(this,arguments);
+    try{if(G&&G.pk&&G.pk.dg275&&G.P)for(const p of G.P)if(p.dgCd>0)p.dgCd=Math.max(0,p.dgCd-dt*.5*G.pk.dg275)}catch(_){}};
+})();
+
+
+/* v276: 強化えらびにちなんだ称号3つ */
+(function(){
+  const F=k=>{try{return localStorage.getItem(k)==='1'}catch(_){return false}};
+  const S=k=>{try{localStorage.setItem(k,'1')}catch(_){}};
+  const _f=finishRun;finishRun=function(win){
+    try{if(G&&G.pk){const k=G.pk;let n=0;for(const i in k)n+=k[i]||0;
+      if(n>=12)S('oni_f276_a');if((k.th275||0)>=2)S('oni_f276_b');if((k.co274||0)>=3&&win)S('oni_f276_c')}}catch(_){}
+    return _f.apply(this,arguments)};
+  TITLES68.push(
+   {id:'f88',n:'強化の鬼',d:'1回の戦いで、強化を合計12こ以上えらぶ',ok:()=>F('oni_f276_a')},
+   {id:'f89',n:'とげとげバスター',d:'「とげのよろい」をLv2以上にする',ok:()=>F('oni_f276_b')},
+   {id:'f90',n:'金の亡者',d:'「金運」をLv3以上にしてクリア',ok:()=>F('oni_f276_c')}
+  );
+})();
+
+
+/* v277: 技を8個追加 */
+(function(){
+  function init277(){
+    const sk=(id,o)=>{if(!SKILLS[id])defSk(id,o)};
+    const cast=(p,clip,lf)=>{const k=CLIPS[clip]?clip:'cast2';const c=CLIPS[k];playClip(p,k);p.lock=c.dur*(lf||.8);return c};
+    const enm=(x,y,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<r+e.r);
+    const M=(n,x,y,w,d,o)=>{if(!FXL&&NI207.complete)try{fxs106('m_'+n,x,y,w,d,o)}catch(_){}};
+    const near=(p,r)=>enm(p.x,p.y,r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+    const slow=(e,t)=>{try{e.slow=Math.max(e.slow||0,t)}catch(_){}};
+    const fa=p=>Math.atan2(p.fy||0,p.fx||1);
+    const ln=(p,a,len,w,fn)=>{for(const e of G.E){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<len&&pe<e.r+w)fn(e)}};
+    sk('tripleslash277',{n:'さんだんぎり',cd:8,tag:'きる',icon:'blades',bc:'#e0ecff',unl:1,desc:'前の敵を3回つづけてきる',ai:(p,c)=>c(200)>=1,
+      fn:p=>{cast(p,'sweep',.9);for(let k=0;k<3;k++)timed(.08+k*.13,()=>{if(p.down)return;snd('hit');for(const e of enm(p.x+(p.fx||1)*50,p.y,120)){M('slash_wind',e.x,e.y-12,140,.18);hitE(e,p.d.atk*.9,p,90,.05)}})}});
+    sk('magmapool277',{n:'マグマだまり',cd:14,tag:'ほのお',icon:'fire',bc:'#ff6a2a',unl:3,desc:'足元にマグマ。5回、じわじわやく',ai:(p,c)=>c(260)>=2,
+      fn:p=>{cast(p,'cast2',.8);const x=p.x,y=p.y;for(let k=0;k<5;k++)timed(.2+k*.4,()=>{ring(x,y,200,'#ff6a2a',.4,4);snd('hit');for(const e of enm(x,y,200)){M('hit_fire',e.x,e.y-8,110,.2);hitE(e,p.d.atk*.75,p,30,0)}})}});
+    sk('blizzard277',{n:'ふぶき',cd:16,tag:'こおり',icon:'frost',bc:'#d8f0ff',unl:4,desc:'広いはんいにふぶき。ながくおそくする',ai:(p,c)=>c(420)>=3,
+      fn:p=>{cast(p,'pray',1);for(let k=0;k<5;k++)timed(.15+k*.35,()=>{if(p.down)return;ring(p.x,p.y,420,'#d8f0ff',.45,4);snd('hit');for(const e of enm(p.x,p.y,420)){M('hit_ice',e.x,e.y-8,110,.2);hitE(e,p.d.atk*.55,p,30,0);slow(e,3)}})}});
+    sk('railbolt277',{n:'らいげきほう',cd:13,tag:'かみなり',icon:'bolt',bc:'#fff27a',unl:4,desc:'前に太い雷。つらぬいて大ダメージ',ai:(p,c)=>c(520)>=1,
+      fn:p=>{cast(p,'throw2',1);const a=fa(p);timed(.35,()=>{if(p.down)return;shk(.45);snd('boom');ring(p.x+Math.cos(a)*200,p.y+Math.sin(a)*200,160,'#fff27a',.3,8);ln(p,a,560,55,e=>{M('hit_thunder',e.x,e.y-12,180,.3);hitE(e,p.d.atk*2.4,p,260,.4)})})}});
+    sk('guardheal277',{n:'まもりのいのり',cd:22,tag:'まもり',icon:'guard',bc:'#c8e0ff',unl:3,desc:'自分を2秒むてきにして、HPを回復',ai:(p,c)=>p.hp<p.d.hp*.5,
+      fn:p=>{cast(p,'guard2',.8);p.inv=Math.max(p.inv||0,2);ring(p.x,p.y,100,'#c8e0ff',.5,6);snd('heal');for(let k=0;k<4;k++)timed(.3+k*.45,()=>{if(!p.down)healP(p,p.d.hp*.06)})}});
+    sk('crescent277',{n:'みかづきカッター',cd:9,tag:'ひかり',icon:'light',bc:'#fff4b0',unl:2,desc:'月の刃を前後2方向へとばす',ai:(p,c)=>c(420)>=1,
+      fn:p=>{cast(p,'cast2',.8);const a=fa(p);snd('hit');for(const s of [0,Math.PI])ln(p,a+s,420,50,e=>{M('slash_wind',e.x,e.y-12,150,.2);hitE(e,p.d.atk*1.3,p,140,.1)})}});
+    sk('shadowstep277',{n:'かげわたり',cd:10,tag:'やみ',icon:'dark',bc:'#7a5ab8',unl:3,desc:'いちばん近い敵のうしろにワープして一撃',ai:(p,c)=>c(480)>=1,
+      fn:p=>{cast(p,'dual',.8);const t=near(p,480)[0];if(!t)return;ring(p.x,p.y,70,'#7a5ab8',.3,4);const s=t.x>p.x?1:-1;p.x=Math.max(30,Math.min(WW-30,t.x+s*(t.r+30)));p.y=t.y;ring(p.x,p.y,70,'#7a5ab8',.3,4);timed(.12,()=>{if(t.dead)return;snd('hit');M('slash_wind',t.x,t.y-12,150,.2);hitE(t,p.d.atk*1.9,p,120,.3)})}});
+    sk('chorus277',{n:'みんなのうた',cd:30,tag:'かいふく',icon:'heal',bc:'#ffe0f0',unl:5,desc:'5回、みんなをすこしずつ回復し、必殺もたまる',ai:(p,c)=>G.P.some(q=>!q.down&&q.hp<q.d.hp*.6),
+      fn:p=>{cast(p,'pray',1.1);for(let k=0;k<5;k++)timed(.2+k*.5,()=>{if(p.down)return;ring(p.x,p.y,200+k*30,'#ffe0f0',.45,4);snd('heal');for(const q of G.P)if(!q.down){healP(q,q.d.hp*.04);if(q.ult!==undefined)q.ult=Math.min(100,q.ult+3)}})}});
+  }
+  const _is=initSkills;initSkills=function(){_is.apply(this,arguments);try{init277()}catch(e){}};
+})();
+
+
+/* v279: おまけ劇場（ストーリー一覧から。戦いなしの短い話・選択肢つき） */
+(function(){
+  const N=t=>['ナレーション',t];
+  const IF=(id,i,a)=>['@if',id,i,a];
+  const SK=[
+   {n:'ベニのつまみぐい',l:[['@title','おまけ劇場　ベニのつまみぐい'],N('夜のキャンプ。大なべのカレーが、ぐつぐつ。'),['ベニ','…ひとくちだけ。ひとくちだけなら、バレない…！'],N('そこへ、ユキネがあらわれた。'),['ユキネ','…ベニ。'],
+     ['@choice','o1','ベニは、どうする？',['ごまかす','正直にあやまる','ユキネにもあげる']],
+     IF('o1',0,[['ベニ','こ、これは味見！ 味見係なの、おれ！'],['ユキネ','…ひとり分、へってる。'],N('カレーは、ベニの分だけ、すこし少なくなった。')]),
+     IF('o1',1,[['ベニ','ごめん！ ひとくち食べた！'],['ユキネ','…正直でよろしい。おかわりも、ひとくちね。'],N('ベニは、ほっとした。')]),
+     IF('o1',2,[['ベニ','ほら、ユキネも、ひとくち！'],['ユキネ','…………おいしい。'],N('ふたりは、ならんでカレーをすすった。ライカ「…ぜんぶ聞こえているぞ。」')])]},
+   {n:'ライカのしゅぎょう',l:[['@title','おまけ劇場　ライカのしゅぎょう'],N('朝の広場。ライカが、ひとりで剣をふっている。'),['ライカ','…まだ足りない。もっと、はやく。'],['ナギサ','ライカ、ずっとふってるの？'],
+     ['@choice','o2','ナギサは、どうする？',['いっしょにふる','おにぎりをさしいれる','そっと見守る']],
+     IF('o2',0,[['ナギサ','わたしも、いっしょにやる！'],['ライカ','…ふりが大きすぎる。もっとこう、だ。'],N('ふたりの影が、朝日にのびた。')]),
+     IF('o2',1,[['ナギサ','はい、おにぎり！'],['ライカ','…すまない。いただこう。'],N('ライカの顔が、ちょっとゆるんだ。')]),
+     IF('o2',2,[N('ナギサは、だまって見ていた。'),['ライカ','…見られていると、集中できないのだが。'],['ナギサ','あっ、ごめん！'],N('ライカは、すこし笑った。')])]},
+   {n:'ユキネの本',l:[['@title','おまけ劇場　ユキネの本'],N('ユキネが、ふるい本をよんでいる。'),['ベニ','なに読んでるんだ？'],['ユキネ','…月のむかし話。'],
+     ['@choice','o3','ベニは、どうする？',['よみきかせをたのむ','「むずかしそう」と言う','ぐうぐうねる']],
+     IF('o3',0,[['ユキネ','…むかしむかし、月のむこうに、ひとりの王さまがいました。'],['ベニ','おお…！'],N('みんなも、そっと集まってきた。')]),
+     IF('o3',1,[['ベニ','おれ、字がいっぱいのやつ、ねむくなる…'],['ユキネ','…絵本もあるよ。'],['ベニ','それ、ほしい！']]),
+     IF('o3',2,[N('ベニは、本のよこで、すやすやとねむった。'),['ユキネ','…………。（そっと毛布をかけた）']])]},
+   {n:'おつきみ',l:[['@title','おまけ劇場　おつきみ'],N('月うさぎの里。まんまるの月が、のぼった。'),['ウサ丸','おだんご、できたよ！'],['ナギサ','わあ、きれい！'],
+     ['@choice','o4','おだんごを、どうする？',['みんなで分ける','月にお供えする','ぜんぶ食べる']],
+     IF('o4',0,[['ベニ','ひとり三つな！'],['ライカ','…四つだ。'],N('おだんごは、みんなのおなかにおさまった。')]),
+     IF('o4',1,[['ナギサ','月さまにも、おすそわけ。'],N('お団子から、ふわっと光がたちのぼった。'),['ウサ丸','月さま、よろこんでる！']]),
+     IF('o4',2,[['ベニ','うまい、うまい！'],['ウサ丸','あ…！ ぼくの分まで…！'],['ナギサ','ベニ！？'],N('ベニは、里でいっしょにおだんごを作りなおすことになった。')])]}
+  ];
+  function menu(){
+    if(document.getElementById('ot279'))return;
+    const o=document.createElement('div');o.id='ot279';o.style.cssText='position:fixed;inset:0;z-index:170;background:rgba(8,6,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;color:#fff';
+    const h=document.createElement('div');h.textContent='🎭 おまけ劇場';h.style.cssText='font-size:20px;font-weight:900;margin-bottom:12px';o.appendChild(h);
+    SK.forEach(s=>{const b=document.createElement('button');b.className='mid';b.textContent=s.n;b.style.cssText='display:block;width:100%;max-width:300px;margin:6px 0;padding:12px';b.onclick=()=>{showStory(s.l,()=>{})};o.appendChild(b)});
+    const c=document.createElement('button');c.className='mid';c.textContent='もどる';c.style.cssText='margin-top:14px;padding:10px 24px';c.onclick=()=>o.remove();o.appendChild(c);
+    document.body.appendChild(o)}
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||n.id!=='sl257')continue;
+    const box=n.children[1];if(!box)continue;const b=document.createElement('button');b.className='mid';b.style.cssText='display:block;margin:10px auto;font-size:13px;padding:7px 14px';b.textContent='🎭 おまけ劇場（戦いなしの短い話）';b.onclick=menu;box.insertBefore(b,box.lastElementChild)}}).observe(document.body,{childList:true});
+  window.OT279=SK;
+})();
+
+
+/* v280: ボス・エリートだけの特殊な技と動き（突進／壁弾幕／吸いこみ／防御態勢／分身ばくだん／ロックオン／連鎖じしん／最後の力） */
+(function(){
+  if(BATK.chargeline)return;
+  const say=(e,t)=>{try{if(!G.msgT||G.msgT<.3){G.msg=t;G.msgT=1.2}}catch(_){}};
+  const alive=e=>bossAlive(e);
+  BATK.chargeline=(e,t,ux,uy)=>{say(e,'とっしん！');const L=Math.min(760,Math.hypot(t.x-e.x,t.y-e.y)+260),x0=e.x,y0=e.y;
+    tlAdd({x:x0,y:y0,ux,uy,len:L,w:84,dur:.95,dmg:e.dmg*1.4,col:e.acc});
+    timed(.95,()=>{if(!alive(e))return;e.x=clamp(x0+ux*L,50,WW-50);e.y=clamp(y0+uy*L,50,WH-50);try{dust(e.x,e.y,12,14);ring(e.x,e.y,e.r*2.2,e.acc,.4);shk(.35)}catch(_){}});e.stT=2.5};
+  BATK.wall=(e)=>{say(e,'かべだんまく！');const c=pickP(),cx=c.x,cy=c.y,rows=7,gap=Math.floor(Math.random()*(rows-1)),h=170,y0=cy-3*h;
+    for(let k=0;k<rows;k++){if(k===gap||k===gap+1)continue;tlAdd({x:cx-800,y:y0+k*h,ux:1,uy:0,len:1600,w:92,dur:1.5,dmg:e.dmg*1.0,col:e.acc})}
+    if(e.rage||e.r3)timed(1.1,()=>{if(!alive(e))return;const c2=pickP(),cols=7,g2=Math.floor(Math.random()*(cols-1)),x1=c2.x-3*h;for(let k=0;k<cols;k++){if(k===g2||k===g2+1)continue;tlAdd({x:x1+k*h,y:c2.y-800,ux:0,uy:1,len:1600,w:92,dur:1.3,dmg:e.dmg*.9,col:e.acc})}});
+    e.stT=3};
+  BATK.vortex=(e)=>{say(e,'すいこみ！');ring(e.x,e.y,e.r*3,e.acc,.8);
+    for(let k=0;k<12;k++)timed(k*.1,()=>{if(!alive(e))return;for(const p of G.P){if(p.down)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>e.r+50){p.x=clamp(p.x+dx/d*13,30,WW-30);p.y=clamp(p.y+dy/d*13,30,WH-30)}}});
+    timed(1.2,()=>{if(!alive(e))return;tlAdd({x:e.x,y:e.y,r:e.r*2+90,dur:.55,dmg:e.dmg*1.6,col:'#b080ff',after:o=>{try{ring(e.x,e.y,e.r*3.5,'#b080ff',.5);shk(.4)}catch(_){}}})});e.stT=3};
+  BATK.barrier=(e)=>{say(e,'ぼうぎょたいせい！');e.g280=G.t+3;ring(e.x,e.y,e.r*2.6,e.acc,.7,1.4);
+    timed(3,()=>{if(!alive(e))return;tlAdd({x:e.x,y:e.y,r:270,dur:.7,dmg:e.dmg*1.3,col:e.acc,after:o=>{try{ring(e.x,e.y,320,e.acc,.5);shk(.4)}catch(_){}}})});e.stT=3.6};
+  BATK.decoys=(e,t,ux,uy)=>{say(e,'ぶんしんばくだん！');for(let k=0;k<3;k++){const a=k*2.094+Math.random();tlAdd({x:e.x+Math.cos(a)*130,y:e.y+Math.sin(a)*130,r:105,dur:1.3,dmg:e.dmg*1.0,col:e.acc})}
+    timed(.5,()=>{if(!alive(e))return;ring(e.x,e.y,e.r*2,e.acc,.4);e.x=clamp(t.x-ux*150,50,WW-50);e.y=clamp(t.y-uy*150,50,WH-50);ring(e.x,e.y,e.r*2,e.acc,.4);tlAdd({x:e.x+ux*70,y:e.y+uy*70,r:110,dur:.6,dmg:e.dmg*1.1,col:e.acc})});e.stT=2.6};
+  BATK.lockon=(e)=>{say(e,'ロックオン！');const p=pickP();for(let k=0;k<5;k++)timed(k*.4,()=>{if(!alive(e))return;tlAdd({x:p.x,y:p.y,r:78,dur:.85,dmg:e.dmg*.9,col:e.acc,bolt:1})});e.stT=2.8};
+  BATK.shockchain=(e)=>{say(e,'れんさじしん！');[130,230,330].forEach((r,k)=>timed(k*.5,()=>{if(!alive(e))return;tlAdd({x:e.x,y:e.y,r,dur:.8,dmg:e.dmg*1.1,col:'#d8b070'})}));e.stT=2.8};
+  const add={oni:['chargeline','shockchain'],fire:['lockon','decoys'],ice:['barrier','wall'],thunder:['lockon','wall'],shadow:['decoys','vortex'],giant:['shockchain','barrier'],enki:['chargeline','vortex'],poison:['vortex','decoys'],wind:['chargeline','lockon'],light:['wall','barrier'],king:['chargeline','wall','barrier','vortex']};
+  for(const k in add)if(BK[k])for(const a of add[k])if(BK[k].atk.indexOf(a)<0)BK[k].atk.push(a);
+  ALLATK.push('chargeline','wall','vortex','barrier','decoys','lockon','shockchain');
+  /* 防御態勢：ダメージが大きく減る */
+  const _h=hitE;hitE=function(e,dmg){if(e&&e.g280&&e.g280>(G.t||0)){dmg*=.35;arguments[1]=dmg;try{if(Math.random()<.3)txt(e.x,e.y-e.r*1.8,'ガード！','#bfe0ff',false)}catch(_){}}return _h.apply(this,arguments)};
+  const _de=drawEnemy;drawEnemy=function(e){const r=_de.apply(this,arguments);try{if(e.g280&&e.g280>G.t){g.save();g.strokeStyle=e.acc||'#9cf';g.globalAlpha=.55+.3*Math.sin(G.t*9);g.lineWidth=4;g.beginPath();g.ellipse(e.x,e.y-e.r*.4,e.r*1.5,e.r*1.7,0,0,6.3);g.stroke();g.restore()}}catch(_){}return r};
+  /* 最後の力：HP25%以下 */
+  const _b=bossX;bossX=function(e,dt,tg,d,ux,uy,mvT){
+    try{if(!e.r3&&e.hp<e.maxhp*.25){e.r3=1;e.rage=1;e.spd*=1.1;G.msg='ボスが最後の力を出した！';G.msgT=2;ring(e.x,e.y,e.r*4,e.acc,.8,1.8);flash(.3,e.acc);shk(.6);BATK.wall(e);e.st='act';e.stT=3.2}}catch(_){}
+    const r=_b.apply(this,arguments);
+    try{if(e.r3&&e.st==='act'&&e.stT>1.2&&!e._sh280){e._sh280=1;e.stT*=.78}if(e.st==='idle')e._sh280=0}catch(_){}
+    return r};
+  /* エリート：ときどき突進／バースト */
+  const _u=update;update=function(dt){_u.apply(this,arguments);
+    try{if(G&&!G.over&&G.E)for(const e of G.E){if(!e.el||e.dead||e.type==='boss')continue;
+      if(e._t280===undefined)e._t280=3+Math.random()*3;e._t280-=dt*((window.BPL283&&window.BPL283())===0?.6:(window.BPL283&&window.BPL283())===1?.8:1);
+      if(e._t280>0)continue;const tg=pickP();if(!tg||Math.hypot(tg.x-e.x,tg.y-e.y)>650){e._t280=1;continue}
+      e._t280=6+Math.random()*3;e._n280=(e._n280||0)+1;const d=Math.hypot(tg.x-e.x,tg.y-e.y)||1,ux=(tg.x-e.x)/d,uy=(tg.y-e.y)/d;
+      if(e._n280%2){const x0=e.x,y0=e.y,L=Math.min(520,d+120);tlAdd({x:x0,y:y0,ux,uy,len:L,w:60,dur:.75,dmg:e.dmg*1.2,col:'#ffd24a'});
+        timed(.75,()=>{if(G.E.indexOf(e)<0)return;e.x=clamp(x0+ux*L,40,WW-40);e.y=clamp(y0+uy*L,40,WH-40);try{dust(e.x,e.y,8,10)}catch(_){}})}
+      else{tlAdd({x:e.x,y:e.y,r:150,dur:.8,dmg:e.dmg,col:'#ffd24a'})}}}catch(_){}};
+})();
+
+
+/* v281: ボスごとのクセ（動いている間につねに出る専用ギミック） */
+(function(){
+  const PAS={
+    fire:{t:2.6,f:e=>{tlAdd({x:e.x,y:e.y,r:70,dur:.9,dmg:e.dmg*.5,col:'#ff7a3a'})}},
+    ice:{t:3.4,f:e=>{const p=pickP();tlAdd({x:p.x+ri(-90,90),y:p.y+ri(-90,90),r:100,dur:1,dmg:e.dmg*.4,col:'#9fe8ff',slow:1})}},
+    thunder:{t:3.2,f:e=>{const p=pickP();tlAdd({x:p.x,y:p.y,r:55,dur:.8,dmg:e.dmg*.7,col:'#ffe45c',bolt:1})}},
+    shadow:{t:4,f:e=>{const p=pickP();ring(e.x,e.y,e.r*1.6,e.acc,.3);e.x=clamp(p.x+ri(-260,260),60,WW-60);e.y=clamp(p.y+ri(-260,260),60,WH-60);ring(e.x,e.y,e.r*1.6,e.acc,.3)}},
+    giant:{t:3.6,f:e=>{tlAdd({x:e.x,y:e.y,r:e.r*2+40,dur:.8,dmg:e.dmg*.6,col:'#d8b070'});try{shk(.2)}catch(_){}}},
+    poison:{t:2.8,f:e=>{const p=pickP();tlAdd({x:p.x+ri(-120,120),y:p.y+ri(-120,120),r:85,dur:.9,dmg:e.dmg*.4,col:'#9aff5a',slow:1})}},
+    wind:{t:3.8,f:e=>{try{ring(e.x,e.y,e.r*3,e.acc,.5)}catch(_){}for(const p of G.P){if(p.down)continue;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;if(d<480){p.x=clamp(p.x+dx/d*70,30,WW-30);p.y=clamp(p.y+dy/d*70,30,WH-30)}}}},
+    light:{t:3.4,f:e=>{const p=pickP();tlAdd({x:p.x,y:p.y,r:65,dur:.8,dmg:e.dmg*.6,col:'#fff0a0',bolt:1})}},
+    king:{t:2.4,f:e=>{const p=pickP();tlAdd({x:p.x+ri(-70,70),y:p.y+ri(-70,70),r:80,dur:.85,dmg:e.dmg*.6,col:'#ff4a6a'})}},
+    enki:{t:2.6,f:e=>{tlAdd({x:e.x,y:e.y,r:80,dur:.9,dmg:e.dmg*.5,col:'#ff6a3a'})}}
+  };
+  const _b=bossX;bossX=function(e,dt){
+    const r=_b.apply(this,arguments);
+    try{const P=PAS[e.bk];if(P&&e.st==='idle'&&!G.over){const lv=window.BPL283?window.BPL283():0;if(lv===0){e._p281=P.t;return r}e._p281=(e._p281===undefined?P.t:e._p281)-dt*(lv===1?.55:1)*(e.r3?1.5:e.rage?1.2:1);if(e._p281<=0){e._p281=P.t;P.f(e)}}}catch(_){}
+    return r};
+})();
+
+
+/* v282: 中ボス — ウェーブ3以降、ときどき敵の中に「中ボス」が出る（大きくて、ボスの技をつかう） */
+(function(){
+  const LST=['chargeline','lockon','shockchain','decoys'];
+  const _u=update;update=function(dt){_u.apply(this,arguments);
+    try{if(!G||G.over||state!=='play'||G.phase!=='fight'||!G.E)return;
+      if(G._mbw!==G.wave&&G.E.length>=4){G._mbw=G.wave;
+        const mode=G.cfg&&G.cfg.mode;
+        if((G.wave||1)>=3&&(mode==='quest'||mode==='ch')&&!G.E.some(e=>e.type==='boss')&&Math.random()<.4){
+          const c=G.E.filter(e=>!e.el&&e.type!=='boss'&&e.type!=='slimelet'&&e.hp>0);const e=c[(Math.random()*c.length)|0];
+          if(e){e.mb=1;e.el=1;e.hp=e.maxhp=Math.round(e.maxhp*3.4);e.dmg*=1.35;e.r=Math.round(e.r*1.35);e.acc=e.acc||'#ffb04a';e._tm=3;e.n=0;try{G.msg='中ボスがあらわれた！';G.msgT=1.6;ring(e.x,e.y,e.r*3,'#ffb04a',.6);shk(.3)}catch(_){}}}}
+      for(const e of G.E){if(!e.mb||e.dead)continue;e._tm-=dt*((window.BPL283&&window.BPL283())===0?.7:(window.BPL283&&window.BPL283())===1?.85:1);
+        if(e._tm<=0){const tg=pickP();if(!tg)continue;const d=Math.hypot(tg.x-e.x,tg.y-e.y)||1;
+          if(d>700){e._tm=1;continue}
+          if(!e.rage&&e.hp<e.maxhp*.5){e.rage=1;try{ring(e.x,e.y,e.r*3,'#ff6a3a',.6)}catch(_){}}
+          const nm=LST[e.n++%LST.length];try{BATK[nm](e,tg,(tg.x-e.x)/d,(tg.y-e.y)/d)}catch(_){}
+          e._tm=(e.rage?3.2:4.4)}}
+    }catch(_){}};
+  const _de=drawEnemy;drawEnemy=function(e){const r=_de.apply(this,arguments);
+    try{if(e.mb&&e.dead===undefined){text('★中ボス',e.x,e.y-e.r*2.8-8,13,'#ffb04a','center','rgba(0,0,0,.9)')}}catch(_){}return r};
+  const _k=killE;killE=function(e,src){const mb=!!e.mb&&G.E.indexOf(e)>=0,x=e.x,y=e.y;_k.apply(this,arguments);
+    try{if(mb){G.score+=400;txt(x,y-60,'中ボス撃破！','#ffb04a',true);WAL.coin+=60;saveWal();for(const p of G.P)if(!p.down)healP(p,p.maxhp*.08);try{ring(x,y,260,'#ffb04a',.6);shk(.4)}catch(_){}}}catch(_){}};
+})();
+
+
+/* v283: ボスのはげしさ 3段階（0 ゆったり / 1 ふつう / 2 激しい）。初期は ゆったり */
+(function(){
+  let LV=0;try{const v=localStorage.getItem('oni_bp284');LV=v===null?0:(+v|0)}catch(_){}
+  window.BPL283=()=>LV;
+  const _b=bossX;bossX=function(e,dt,tg,d,ux,uy,mvT){
+    const r=_b.apply(this,arguments);
+    try{if(e.st==='act'&&(e.n|0)!==e._n283){e._n283=e.n|0;
+      if(LV===0)e.stT*=1.3;
+      else if(LV===2){e.stT*=e.r3?.6:e.rage?.68:.75;
+        const p=e.r3?.7:e.rage?.5:.35;
+        if(Math.random()<p){const list=(BK[e.bk]||BK.oni).atk.filter(a=>BATK[a]&&!/^club/.test(a)),nm=list[(Math.random()*list.length)|0];
+          if(nm)timed(.9+Math.random()*.4,()=>{if(!bossAlive(e)||e.stun>0)return;const t=pickP();if(!t)return;const dd=Math.hypot(t.x-e.x,t.y-e.y)||1;try{BATK[nm](e,t,(t.x-e.x)/dd,(t.y-e.y)/dd);e.stT*=.8}catch(_){}})}}}}catch(_){}
+    return r};
+  const NM=['ゆったり（攻撃がゆっくり・少なめ）','ふつう','激しい（攻撃がはやく多い）'];
+  const lab=()=>'👹 ボスのはげしさ：'+NM[LV];
+  setInterval(()=>{try{const m=document.getElementById('menu227');if(!m||!m.offsetParent)return;let b=document.getElementById('bp283');
+    if(!b){b=document.createElement('button');b.id='bp283';b.className='mid';b.style.cssText='grid-column:1/-1;font-size:14px;padding:8px;border-radius:12px;background:#66302f;color:#fff;border:1px solid #b05b5b;margin:6px 0';
+      b.onclick=()=>{LV=(LV+1)%3;try{localStorage.setItem('oni_bp284',String(LV))}catch(_){}b.textContent=lab()};m.appendChild(b)}
+    b.textContent=lab()}catch(_){}},1500);
+})();
+
+
+
+/* v285: 似た技を減らす・個性をつける
+   (1) 技えらびでは、せつめいがほぼ同じ「似た技」をまとめて代表だけ表示（「似た技もぜんぶ見る」でもどせる）
+   (2) すべての技に、名前ごとにちがう「ひとこと効果」をつけて、見た目が似ていても動きがちがうように */
+(function(){
+  /* ---- (2) ひとこと効果 ---- */
+  const RIDERS=[null,null,null,
+    ['ひるませ',(p,en)=>{for(const e of en(p,230))try{e.stun=Math.max(e.stun||0,.35)}catch(_){}}],
+    ['かるやか',(p)=>{p.hasteT=Math.max(p.hasteT||0,1.6)}],
+    ['ぼうぎょ',(p)=>{p.inv=Math.max(p.inv||0,.45)}],
+    ['ゲージ',(p)=>{if(p.ult!==undefined)p.ult=Math.min(100,p.ult+4)}],
+    ['ひきよせ',(p,en)=>{for(const e of en(p,300)){const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;if(d>e.r+60){e.x+=dx/d*60;e.y+=dy/d*60}}}],
+    ['きゅうしゅう',(p)=>{if(!p.down&&!G.noheal)p.hp=Math.min(p.maxhp,p.hp+p.maxhp*.03)}],
+    ['のこり火',(p,en)=>{for(let k=1;k<=3;k++)timed(.4*k,()=>{if(p.down)return;try{ring(p.x,p.y,150,'#ff9a5a',.3,3)}catch(_){}for(const e of en(p,160))hitE(e,p.d.atk*.3,p,30,0)})}]
+  ];
+  const hash=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h};
+  const en=(p,r)=>G.E.filter(e=>!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<r+e.r);
+  function applyRiders(){
+    for(const id in SKILLS){const s=SKILLS[id];if(!s||s._r285||typeof s.fn!=='function')continue;s._r285=1;
+      const R=RIDERS[hash(id)%10];if(!R)continue;const f=s.fn;
+      s.fn=function(p){const r=f.apply(this,arguments);try{timed(.3,()=>{if(!p.down&&G&&!G.over)R[1](p,en)})}catch(_){}return r};
+      s.desc=(s.desc||'')+'　＋'+R[0]}}
+  const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{applyRiders()}catch(_){}return r};
+  /* ---- (1) 似た技をまとめる ---- */
+  let ALL=false;try{ALL=localStorage.getItem('oni_sa285')==='1'}catch(_){}
+  const bg=t=>{t=(t||'').replace(/[0-9０-９]+/g,'').replace(/［.*?］/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
+  let CL=null;
+  function clusters(){
+    if(CL)return CL;const cs=[],map={};
+    for(const id in SKILLS){const s=SKILLS[id];const b=bg((s.desc||'').replace(/　＋.*$/,''));let hit=null;
+      for(const c of cs){if(c.tag!==s.tag||Math.abs((s.cd||0)-(c.cd||0))>5)continue;let i=0;for(const x of b)if(c.b.has(x))i++;const j=i/Math.max(1,b.size+c.b.size-i);if(j>=.3){hit=c;break}}
+      if(hit){hit.m.push(id);map[id]=hit}else{const c={tag:s.tag,cd:s.cd,b,m:[id]};cs.push(c);map[id]=c}}
+    CL=map;return map}
+  const _so=skOptions;skOptions=function(sel,list,cur,rc){
+    _so.apply(this,arguments);
+    try{if(list===ULTS)return;const map=clusters();
+      if(!ALL){sel.querySelectorAll('option').forEach(o=>{const c=map[o.value];if(!c||c.m[0]===o.value||o.value===cur||(rc&&rc.sig&&rc.sig.indexOf(o.value)>=0))return;o.remove()});
+        sel.querySelectorAll('option').forEach(o=>{const c=map[o.value];if(c&&c.m[0]===o.value&&c.m.length>1)o.textContent=o.textContent+' ＋似た'+(c.m.length-1)})}
+      sel.querySelectorAll('optgroup').forEach(g=>{if(!g.children.length)g.remove()});
+      setTimeout(()=>{try{if(!sel.parentNode||sel.dataset.s285)return;sel.dataset.s285=1;
+        const l=document.createElement('label');l.style.cssText='display:block;font-size:11px;color:#b8b2e0;margin:2px 0 4px';
+        const c=document.createElement('input');c.type='checkbox';c.checked=ALL;c.style.marginRight='5px';
+        c.onchange=()=>{ALL=c.checked;try{localStorage.setItem('oni_sa285',ALL?'1':'0')}catch(_){}skOptions(sel,list,sel.value,rc);sel.dispatchEvent(new Event('change'))};
+        l.appendChild(c);l.appendChild(document.createTextNode('似た技もぜんぶ見る'));sel.parentNode.insertBefore(l,sel)}catch(_){}},20)}catch(_){}};
+})();
+
+
+/* v286: 技えらびに「動きのタイプ」マークをつけて、似た技の見分けをらくに */
+(function(){
+  const kind=s=>{const t=(s.tag||'')+' '+(s.desc||'');
+    if(/かいふく|回復|ふっかつ|いやし/.test(t))return'💚';
+    if(/むてき|まもり|バリア|かべ|ガード|たて/.test(t)&&!/こうげき力/.test(t))return'🛡';
+    if(/こうげき力|つよくなる|がんばる|ちからが/.test(t))return'⬆';
+    if(/とっしん|ワープ|とびこ|うしろ|まわりこ|ダッシュ|ジャンプ/.test(t))return'💨';
+    if(/一直線|前方|まえに|つらぬ|直線|ビーム|レーザー/.test(t))return'➡';
+    if(/ランダム|追いかけ|3体|2体|5体|いちばん近い|ねらった|単体/.test(t))return'🎯';
+    if(/まわり|ひろい|あたり一面|全体|はんい|地面|ばくはつ/.test(t))return'💥';
+    return'・'};
+  const _so=skOptions;skOptions=function(sel,list,cur,rc){
+    _so.apply(this,arguments);
+    try{if(list===ULTS)return;sel.querySelectorAll('option').forEach(o=>{const s=list[o.value];if(!s||o.dataset.k286)return;o.dataset.k286=1;o.textContent=kind(s)+' '+o.textContent})}catch(_){}};
 })();
 
 </script>
